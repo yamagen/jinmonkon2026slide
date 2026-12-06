@@ -2,7 +2,7 @@
 title: "Jinmonkon 2026"
 ---
 
-Last change: 2026/12/06-19:59:20.
+Last change: 2026/12/06-20:07:03.
 
 # 古典日本語テキストにおける Pair Pack Distribution の基礎的観察
 
@@ -424,6 +424,7 @@ pair および語彙的構成とを分けて捉える必要がある。**
 ## Demonstration: cw-tools
 
 - [cw-tools on GitHub](https://github.com/yamagen/cw-tools)
+- [cw-tools on Demo site](https://plover.js.ila.isct.ac.jp/cwsuite/templates/)
 
 Bor Hodošček (The University of Osaka)
 
