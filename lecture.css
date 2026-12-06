@@ -9,9 +9,7 @@ h1,
 h2,
 h3 {
   margin-top: 1.2em;
-  font-family:
-    "Noto Sans JP", "Yu Gothic", "Hiragino Kaku Gothic ProN", "Meiryo",
-    sans-serif;
+  font-family: "Noto Sans JP", "Yu Gothic", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
   font-weight: 700;
 }
 
@@ -79,9 +77,7 @@ h3 {
 }
 
 strong {
-  font-family:
-    "Noto Sans JP", "Yu Gothic", "Hiragino Kaku Gothic ProN", "Meiryo",
-    sans-serif;
+  font-family: "Noto Sans JP", "Yu Gothic", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
   font-weight: 700;
 }
 
@@ -95,4 +91,16 @@ td {
   border: 1px solid #999;
   padding: 0.4em 0.6em;
   text-align: left;
+}
+
+.ppd-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  text-align: center;
+}
+
+.ppd-grid img {
+  width: 100%;
+  height: auto;
 }

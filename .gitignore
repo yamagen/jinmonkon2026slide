@@ -1,0 +1,31 @@
+# Ignore templates (local drafts or note templates)
+markdown/
+.github/
+tmp/
+# Ignore backup files
+*~
+
+# Ignore system files
+.DS_Store
+Thumbs.db
+
+# Ignore logs or scratch files
+*.log
+*.tmp
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.idx
+*.ilg
+*.ind
+*.log
+*.out
+*.run.xml
+*.synctex.gz
+*-SAVE-ERROR
+

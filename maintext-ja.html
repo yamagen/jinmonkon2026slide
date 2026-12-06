@@ -1,15 +1,21 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<html xmlns="http://www.w3.org/1999/xhtml">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc" />
+  <meta name="generator" content="pandoc 3.11" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>Final Lecture</title>
+  <title>Jinmonkon 2026</title>
   <style>
-    code{white-space: pre-wrap;}
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -22,82 +28,268 @@
     }
   </style>
   <link rel="stylesheet" href="lecture.css" />
-  <script
+  <script defer=""
   src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
   type="text/javascript"></script>
 </head>
 <body>
 <header id="title-block-header">
-<h1 class="title">Final Lecture</h1>
+<h1 class="title">Jinmonkon 2026</h1>
 </header>
-<p>Last change: 2026/03/03-09:38:21.</p>
+<p>Last change: 2026/12/06-17:22:21.</p>
 <h1
-id="ウサギの文法カメの文法-プロセス文法モデル概論">ウサギの文法、カメの文法:
-プロセス文法モデル概論</h1>
-<p><img src="./images/fastslow01.png" alt="Fast and Slow" /> <img
-src="./images/qr20260302230728327.png" style="width:15.0%"
-alt="qr code" /></p>
-<h2 id="山元啓史-東京科学大学">山元啓史 東京科学大学</h2>
+id="古典日本語テキストにおける-pair-pack-distribution-の基礎的観察">古典日本語テキストにおける
+Pair Pack Distribution の基礎的観察</h1>
+<p>Basic Observations on Pair Pack Distribution in Classical Japanese
+Texts</p>
+<p><img src="./images/cw-tools-social-preview.png" style="width:35.0%"
+alt="cw-tools" /> <img src="./images/qr20261206144559554.png"
+style="width:10.0%" alt="qr code" /></p>
+<h2
+id="山元啓史東京科学大学ホドシチェク-ボル大阪大学陳-旭東早稲田大学">山元啓史（東京科学大学）・ホドシチェク
+ボル（大阪大学）・陳 旭東（早稲田大学）</h2>
 <p><small> この資料は以下のコマンドでHTMLに変換しました。</p>
 <pre><code>pandoc -f markdown maintext-ja.md -s --mathjax -c lecture.css -o maintext-ja.html</code></pre>
 <p></small></p>
 <hr />
-<h2 id="この講義の目的">この講義の目的</h2>
+<h2 id="はじめに">1. はじめに</h2>
 <ul>
-<li>人間の言語の全体像を、<strong>文だけでなく、文でないものも含めて</strong>捉えること</li>
-<li>そのための概念的枠組みを提供すること</li>
-<li>そのための用語を提供すること</li>
+<li>任意の異なる2語からなる pair の共出現重み（cw）を計算する。</li>
+<li>cw 値の分布を観察すると、特徴的な分布形が現れる。
+<ul>
+<li>最頻値は平均値より左に位置する。</li>
+<li>左裾は急落する。</li>
+<li>右裾はロングテールを形成する。</li>
+</ul></li>
+<li>この分布は、花、鳥、山、季節など、異なる対象語においても観察される。</li>
+</ul>
+<p>本稿では、この cw 値の分布を <strong>Pair Pack
+Distribution（PPD）</strong> と呼ぶ。</p>
+<hr />
+<h2 id="pair-pack-distribution">2. Pair Pack Distribution</h2>
+<h3 id="cw-と-ppd">2.1 cw と PPD</h3>
+<ul>
+<li>tf-idf は1語の特徴を抽出する関数。</li>
+<li>cw (cooccurrence weight) は任意の2語の特徴を抽出する関数。</li>
+<li>pair の順序は区別せず、同一語の pair は除く。</li>
+</ul>
+<h4 id="m01-cw-の基本式">M01: cw の基本式</h4>
+<p><span class="math display">\[
+cw_{01}(t_1,t_2;S,U)
+=
+(1+\ln ctf_S(t_1,t_2))
+\times
+\sqrt{idf_U(t_1)idf_U(t_2)}
+\]</span></p>
+<p>ただし、</p>
+<p><span class="math display">\[
+idf_U(t)=\ln\frac{|U|}{df_U(t)}
+\]</span></p>
+<h4 id="m16-pair-の逆文書頻度を加えた式">M16: pair
+の逆文書頻度を加えた式</h4>
+<p><span class="math display">\[
+cw_{16}(t_1,t_2;S,U)
+=
+cw_{01}(t_1,t_2;S,U)
+\times
+\left(1+\ln\frac{|U|}{cdf_U(t_1,t_2)}\right)
+\]</span></p>
+<ul>
+<li><span class="math inline">\(U\)</span>: 参照する unit
+の集合（古今集全体）</li>
+<li><span class="math inline">\(S\)</span>: 選択された unit の集合</li>
+<li><span class="math inline">\(df\)</span>: 語の文書頻度</li>
+<li><span class="math inline">\(ctf\)</span>: pair の出現頻度</li>
+<li><span class="math inline">\(cdf\)</span>: pair の文書頻度</li>
+</ul>
+<p>各 pair に与えられた cw 値の分布を <strong>Pair Pack Distribution
+(PPD)</strong> と呼ぶ。</p>
+<h2 id="分布形の比較には-z-値による標準化を用いる">分布形の比較には
+<span class="math inline">\(z\)</span> 値による標準化を用いる。</h2>
+<hr />
+<h3 id="ppd-の具体例梅">2.2 PPD の具体例：「梅」</h3>
+<table>
+<thead>
+<tr>
+<th>pair</th>
+<th style="text-align: right;">fq1</th>
+<th style="text-align: right;">idf1</th>
+<th style="text-align: right;">fq2</th>
+<th style="text-align: right;">idf2</th>
+<th style="text-align: right;">cw</th>
+<th style="text-align: right;">z</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>梅–春</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">4.19</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2.61</td>
+<td style="text-align: right;">52.3</td>
+<td style="text-align: right;">2.38</td>
+</tr>
+<tr>
+<td>梅–花</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">4.19</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">2.12</td>
+<td style="text-align: right;">59.2</td>
+<td style="text-align: right;">2.92</td>
+</tr>
+<tr>
+<td>梅–鴬</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">4.19</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">4.54</td>
+<td style="text-align: right;">75.8</td>
+<td style="text-align: right;">4.24</td>
+</tr>
+<tr>
+<td>梅–くらぶ</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">4.19</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">7.21</td>
+<td style="text-align: right;">44.0</td>
+<td style="text-align: right;">1.73</td>
+</tr>
+</tbody>
+</table>
+<p>Table 1: 古今集における cw（M16）値の例</p>
+<ul>
+<li><span class="math inline">\(z \geq 2.0\)</span>
+とすると、「梅–鴬」は残存し、「梅–くらぶ」は除外される。</li>
+<li>絞り込みの対象は、語そのものではなく pair である。</li>
+</ul>
+<figure>
+<img src="figures/ume-m01-m16.png" style="width:50.0%"
+alt="Figure 1: M01 と M16 における「梅」の PPD" />
+<figcaption aria-hidden="true">Figure 1: M01 と M16 における「梅」の
+PPD</figcaption>
+</figure>
+<ul>
+<li>両モデルとも最頻階級は負の <span class="math inline">\(z\)</span>
+領域に位置する。</li>
+<li>正の方向に長い裾を持つ。</li>
+<li>分布形は類似しているが、歪度は異なる。
+<ul>
+<li>M01: 1.288</li>
+<li>M16: 0.786</li>
+</ul></li>
 </ul>
 <hr />
-<h2 id="この講義に関連する資料">この講義に関連する資料</h2>
+<h3 id="ppd-の分布形">2.3 PPD の分布形</h3>
+
+<div class="ppd-grid">
+  <div>
+    <b>(a) Mango mass</b>
+    <img src="figures/mango-mass.png">
+  </div>
+  <div>
+    <b>(b) Tree DBH</b>
+    <img src="figures/harvard-dbh.png">
+  </div>
+  <div>
+    <b>(c) Capital population</b>
+    <img src="figures/capital-pop-pairs.png">
+  </div>
+  <div>
+    <b>(d) Pure Zipf</b>
+    <img src="figures/zipf-pairs.png">
+  </div>
+  <div>
+    <b>(e) 春 (haru)</b>
+    <img src="figures/cw-haru.png">
+  </div>
+  <div>
+    <b>(f) 秋 (aki)</b>
+    <img src="figures/cw-aki.png">
+  </div>
+  <div>
+    <b>(g) 恋 (koi)</b>
+    <img src="figures/cw-koi.png">
+  </div>
+  <div>
+    <b>(h) けり (keri)</b>
+    <img src="figures/cw-keri.png">
+  </div>
+</div>
+<p>Figure 2: ペア値分布の比較</p>
+<h4
+id="非言語データおよび合成データとの比較">非言語データおよび合成データとの比較</h4>
 <ul>
-<li><a href="https://zenodo.org/records/18396496">Process Grammar
-Model</a> Zenodoに公開されている、プロセス文法モデルの論文。</li>
-<li><a href="https://zenodo.org/records/18396349">Process Grammar Model
-- Digest</a> プロセス文法モデルの概略を説明する資料。</li>
+<li><ol type="a">
+<li>マンゴーの質量 (Mango mass)</li>
+</ol></li>
+<li>(b) 樹木の胸高直径 (Tree DBH)</li>
+<li>(c) 都市の人口 (Capital population)</li>
+<li>(d) Zipf 型の数値列 (Pure Zipf)</li>
 </ul>
-<hr />
-<h2 id="はじめに-こういう表現がごく普通にある">はじめに:
-こういう表現がごく普通にある。</h2>
+<h4 id="古今集における-ppd">古今集における PPD</h4>
+<table>
+<thead>
+<tr>
+<th>対象語</th>
+<th style="text-align: right;">edges</th>
+<th style="text-align: right;">nodes</th>
+<th style="text-align: right;"><span
+class="math inline">\(\mu\)</span></th>
+<th style="text-align: right;"><span
+class="math inline">\(\sigma\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>春 (spring)</td>
+<td style="text-align: right;">8,505</td>
+<td style="text-align: right;">414</td>
+<td style="text-align: right;">26.269</td>
+<td style="text-align: right;">11.479</td>
+</tr>
+<tr>
+<td>秋 (autumn)</td>
+<td style="text-align: right;">10,499</td>
+<td style="text-align: right;">482</td>
+<td style="text-align: right;">27.219</td>
+<td style="text-align: right;">11.382</td>
+</tr>
+<tr>
+<td>恋 (love)</td>
+<td style="text-align: right;">9,419</td>
+<td style="text-align: right;">505</td>
+<td style="text-align: right;">26.001</td>
+<td style="text-align: right;">11.252</td>
+</tr>
+<tr>
+<td>けり (keri)</td>
+<td style="text-align: right;">13,953</td>
+<td style="text-align: right;">637</td>
+<td style="text-align: right;">27.264</td>
+<td style="text-align: right;">10.251</td>
+</tr>
+</tbody>
+</table>
+<p>Table 2: M16 による対象語別の cw 値</p>
 <ul>
-<li>日: そんなこと言ったって。</li>
-<li>英: Even if you say that.</li>
-<li>日: 明日、駅、10時、ね？</li>
-<li>英: Tomorrow, the station, 10 o’clock, right?</li>
-<li>日: じゃ、採用で。</li>
-<li>英: So, keep that, shall we?</li>
-<li>日: えっ。</li>
-<li>英: Huh?</li>
+<li>対象語やデータ規模が異なっても類似した分布形が現れる。</li>
+<li>内容語だけでなく、助動詞「けり」にも現れる。</li>
 </ul>
-<hr />
-<h2 id="それから-こういう会話もごく普通にある">それから:
-こういう会話もごく普通にある。</h2>
+<h4 id="ppd-の成立条件">PPD の成立条件</h4>
+<p>少なくとも以下のいずれか一つだけでは、 PPD
+の特徴的な分布形を説明できない。</p>
 <ul>
-<li><a
-href="https://github.com/yamagen/naturalsteps/blob/main/naturalsteps.pdf">Natural
-Step</a>は、自然な会話を習得支援するためのテキストブックです。こちらから抜粋。</li>
+<li>Pairing（pair の生成）</li>
+<li>Long-tailed source distribution（元データのロングテール）</li>
+<li>Zipf-type bias（Zipf 型の偏り）</li>
+<li>Semantic topic（意味的トピックの共有）</li>
 </ul>
-<blockquote>
-<p>A: こんにちは！<br />
-B: きれいだね！<br />
-C: すごい！</p>
-</blockquote>
-<blockquote>
-<p>A: ほんとに？<br />
-B: まあ！<br />
-C: それで？</p>
-</blockquote>
-<blockquote>
-<p>A: その写真、最高！<br />
-B: 昼ごはん、カレーライス？<br />
-C: 次は、私の番？</p>
-</blockquote>
-<blockquote>
-<p>A: 明日、午後3時？<br />
-B: これ、どう？<br />
-C: もう少し、時間？</p>
-</blockquote>
-<hr />
+<h2
+id="ppd-の存在は確認できるがその分布形を生じさせる数理的機構はまだ明らかでない"><strong>PPD
+の存在は確認できるが、その分布形を生じさせる数理的機構はまだ明らかでない。</strong></h2>
 <h2 id="それから-こういう長い会話もある">それから:
 こういう長い会話もある。</h2>
 <blockquote>

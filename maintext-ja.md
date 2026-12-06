@@ -1,15 +1,17 @@
 ---
-title: "Final Lecture"
+title: "Jinmonkon 2026"
 ---
 
-Last change: 2026/03/03-09:38:21.
+Last change: 2026/12/06-17:22:21.
 
-# ウサギの文法、カメの文法: プロセス文法モデル概論
+# 古典日本語テキストにおける Pair Pack Distribution の基礎的観察
 
-![Fast and Slow](./images/fastslow01.png)
-![qr code](./images/qr20260302230728327.png){ width=15% }
+Basic Observations on Pair Pack Distribution in Classical Japanese Texts
 
-## 山元啓史 東京科学大学
+![cw-tools](./images/cw-tools-social-preview.png){ width=35% }
+![qr code](./images/qr20261206144559554.png){ width=10% }
+
+## 山元啓史（東京科学大学）・ホドシチェク ボル（大阪大学）・陳 旭東（早稲田大学）
 
 <small>
 この資料は以下のコマンドでHTMLに変換しました。
@@ -20,55 +22,163 @@ pandoc -f markdown maintext-ja.md -s --mathjax -c lecture.css -o maintext-ja.htm
 
 ---
 
-## この講義の目的
+## 1. はじめに
 
-- 人間の言語の全体像を、**文だけでなく、文でないものも含めて**捉えること
-- そのための概念的枠組みを提供すること
-- そのための用語を提供すること
+- 任意の異なる2語からなる pair の共出現重み（cw）を計算する。
+- cw 値の分布を観察すると、特徴的な分布形が現れる。
+  - 最頻値は平均値より左に位置する。
+  - 左裾は急落する。
+  - 右裾はロングテールを形成する。
+- この分布は、花、鳥、山、季節など、異なる対象語においても観察される。
 
----
-
-## この講義に関連する資料
-
-- [Process Grammar Model](https://zenodo.org/records/18396496) Zenodoに公開されている、プロセス文法モデルの論文。
-- [Process Grammar Model - Digest](https://zenodo.org/records/18396349) プロセス文法モデルの概略を説明する資料。
+本稿では、この cw 値の分布を **Pair Pack Distribution（PPD）** と呼ぶ。
 
 ---
 
-## はじめに: こういう表現がごく普通にある。
+## 2. Pair Pack Distribution
 
-- 日: そんなこと言ったって。
-- 英: Even if you say that.
-- 日: 明日、駅、10時、ね？
-- 英: Tomorrow, the station, 10 o'clock, right?
-- 日: じゃ、採用で。
-- 英: So, keep that, shall we?
-- 日: えっ。
-- 英: Huh?
+### 2.1 cw と PPD
+
+- tf-idf は1語の特徴を抽出する関数。
+- cw (cooccurrence weight) は任意の2語の特徴を抽出する関数。
+- pair の順序は区別せず、同一語の pair は除く。
+
+#### M01: cw の基本式
+
+$$
+cw_{01}(t_1,t_2;S,U)
+=
+(1+\ln ctf_S(t_1,t_2))
+\times
+\sqrt{idf_U(t_1)idf_U(t_2)}
+$$
+
+ただし、
+
+$$
+idf_U(t)=\ln\frac{|U|}{df_U(t)}
+$$
+
+#### M16: pair の逆文書頻度を加えた式
+
+$$
+cw_{16}(t_1,t_2;S,U)
+=
+cw_{01}(t_1,t_2;S,U)
+\times
+\left(1+\ln\frac{|U|}{cdf_U(t_1,t_2)}\right)
+$$
+
+- $U$: 参照する unit の集合（古今集全体）
+- $S$: 選択された unit の集合
+- $df$: 語の文書頻度
+- $ctf$: pair の出現頻度
+- $cdf$: pair の文書頻度
+
+各 pair に与えられた cw 値の分布を
+**Pair Pack Distribution (PPD)** と呼ぶ。
+
+## 分布形の比較には $z$ 値による標準化を用いる。
 
 ---
 
-## それから: こういう会話もごく普通にある。
+### 2.2 PPD の具体例：「梅」
 
-- [Natural Step](https://github.com/yamagen/naturalsteps/blob/main/naturalsteps.pdf)は、自然な会話を習得支援するためのテキストブックです。こちらから抜粋。
+| pair      | fq1 | idf1 | fq2 | idf2 |   cw |    z |
+| --------- | --: | ---: | --: | ---: | ---: | ---: |
+| 梅–春     |  23 | 4.19 |   4 | 2.61 | 52.3 | 2.38 |
+| 梅–花     |  23 | 4.19 |  17 | 2.12 | 59.2 | 2.92 |
+| 梅–鴬     |  23 | 4.19 |   6 | 4.54 | 75.8 | 4.24 |
+| 梅–くらぶ |  23 | 4.19 |   1 | 7.21 | 44.0 | 1.73 |
 
-> A: こんにちは！  
-> B: きれいだね！  
-> C: すごい！
+Table 1: 古今集における cw（M16）値の例
 
-> A: ほんとに？  
-> B: まあ！  
-> C: それで？
+- $z \geq 2.0$ とすると、「梅–鴬」は残存し、「梅–くらぶ」は除外される。
+- 絞り込みの対象は、語そのものではなく pair である。
 
-> A: その写真、最高！  
-> B: 昼ごはん、カレーライス？  
-> C: 次は、私の番？
+![Figure 1: M01 と M16 における「梅」の PPD](figures/ume-m01-m16.png){ width=50% }
 
-> A: 明日、午後3時？  
-> B: これ、どう？  
-> C: もう少し、時間？
+- 両モデルとも最頻階級は負の $z$ 領域に位置する。
+- 正の方向に長い裾を持つ。
+- 分布形は類似しているが、歪度は異なる。
+  - M01: 1.288
+  - M16: 0.786
 
 ---
+
+### 2.3 PPD の分布形
+
+```{=html}
+
+<div class="ppd-grid">
+  <div>
+    <b>(a) Mango mass</b>
+    <img src="figures/mango-mass.png">
+  </div>
+  <div>
+    <b>(b) Tree DBH</b>
+    <img src="figures/harvard-dbh.png">
+  </div>
+  <div>
+    <b>(c) Capital population</b>
+    <img src="figures/capital-pop-pairs.png">
+  </div>
+  <div>
+    <b>(d) Pure Zipf</b>
+    <img src="figures/zipf-pairs.png">
+  </div>
+  <div>
+    <b>(e) 春 (haru)</b>
+    <img src="figures/cw-haru.png">
+  </div>
+  <div>
+    <b>(f) 秋 (aki)</b>
+    <img src="figures/cw-aki.png">
+  </div>
+  <div>
+    <b>(g) 恋 (koi)</b>
+    <img src="figures/cw-koi.png">
+  </div>
+  <div>
+    <b>(h) けり (keri)</b>
+    <img src="figures/cw-keri.png">
+  </div>
+</div>
+<p>Figure 2: ペア値分布の比較</p>
+```
+
+#### 非言語データおよび合成データとの比較
+
+- (a) マンゴーの質量 (Mango mass)
+- (b) 樹木の胸高直径 (Tree DBH)
+- (c) 都市の人口 (Capital population)
+- (d) Zipf 型の数値列 (Pure Zipf)
+
+#### 古今集における PPD
+
+| 対象語      |  edges | nodes |  $\mu$ | $\sigma$ |
+| ----------- | -----: | ----: | -----: | -------: |
+| 春 (spring) |  8,505 |   414 | 26.269 |   11.479 |
+| 秋 (autumn) | 10,499 |   482 | 27.219 |   11.382 |
+| 恋 (love)   |  9,419 |   505 | 26.001 |   11.252 |
+| けり (keri) | 13,953 |   637 | 27.264 |   10.251 |
+
+Table 2: M16 による対象語別の cw 値
+
+- 対象語やデータ規模が異なっても類似した分布形が現れる。
+- 内容語だけでなく、助動詞「けり」にも現れる。
+
+#### PPD の成立条件
+
+少なくとも以下のいずれか一つだけでは、
+PPD の特徴的な分布形を説明できない。
+
+- Pairing（pair の生成）
+- Long-tailed source distribution（元データのロングテール）
+- Zipf-type bias（Zipf 型の偏り）
+- Semantic topic（意味的トピックの共有）
+
+## **PPD の存在は確認できるが、その分布形を生じさせる数理的機構はまだ明らかでない。**
 
 ## それから: こういう長い会話もある。
 
