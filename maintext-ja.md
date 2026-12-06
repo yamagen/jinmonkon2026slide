@@ -2,7 +2,7 @@
 title: "Jinmonkon 2026"
 ---
 
-Last change: 2026/12/06-19:43:53.
+Last change: 2026/12/06-19:59:20.
 
 # 古典日本語テキストにおける Pair Pack Distribution の基礎的観察
 
@@ -153,10 +153,10 @@ Table 1: 古今集における cw（M16）値の例
 
 #### 非言語データおよび合成データとの比較
 
-- (a) マンゴーの質量 (Mango mass)
-- (b) 樹木の胸高直径 (Tree DBH)
-- (c) 都市の人口 (Capital population)
-- (d) Zipf 型の数値列 (Pure Zipf)
+- \(a) マンゴーの質量 (Mango mass)
+- \(b) 樹木の胸高直径 (Tree DBH)
+- \(c) 都市の人口 (Capital population)
+- \(d) Zipf 型の数値列 (Pure Zipf)
 
 ---
 
