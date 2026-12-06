@@ -1,4 +1,5 @@
 # Ignore templates (local drafts or note templates)
+speaker-notes.md
 markdown/
 .github/
 tmp/
