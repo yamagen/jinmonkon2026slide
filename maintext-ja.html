@@ -36,7 +36,7 @@
 <header id="title-block-header">
 <h1 class="title">Jinmonkon 2026</h1>
 </header>
-<p>Last change: 2026/12/06-17:30:48.</p>
+<p>Last change: 2026/12/06-19:43:53.</p>
 <h1
 id="古典日本語テキストにおける-pair-pack-distribution-の基礎的観察">古典日本語テキストにおける
 Pair Pack Distribution の基礎的観察</h1>
@@ -294,1862 +294,393 @@ class="math inline">\(\sigma\)</span></th>
 <h2
 id="ppd-の存在は確認できるがその分布形を生じさせる数理的機構はまだ明らかでない"><strong>PPD
 の存在は確認できるが、その分布形を生じさせる数理的機構はまだ明らかでない。</strong></h2>
-<h2 id="それから-こういう長い会話もある">それから:
-こういう長い会話もある。</h2>
-<blockquote>
-<p>A: 次の旅行、どこ？<br />
-B: たぶん、京都。紅葉の季節、最高のタイミング！<br />
-A: いいなぁ。京都、何年ぶり？<br />
-B: 3年ぶり。前回、桜の時期だったけど、秋も楽しみ！<br />
-A: お土産、よろしくね！<br />
-B: もちろん。何がいい？<br />
-A: 八つ橋！そう、生八つ橋、抹茶味。<br />
-B: 了解！</p>
-</blockquote>
-<ul>
-<li>この会話は、文法的には完全な文がほとんどないのに、<strong>全体として意味が通じている</strong>。</li>
-<li>ちなみにUDで解析すると、ほとんどの行が「root」になります。</li>
-</ul>
-<blockquote>
-<p>A: Where to next trip?<br />
-B: Probably Kyoto. Perfect timing for the autumn leaves!<br />
-A: Nice. How long has it been since you last went to Kyoto?<br />
-B: Three years. Last time <em>was</em> during cherry blossom season, but
-I’m really <em>looking</em> forward to autumn leaves.<br />
-A: <em>Bring</em> me a souvenir!<br />
-B: Of course. What do you <em>want</em>?<br />
-A: Yatsuhashi. Fresh yatsuhashi, matcha flavor.<br />
-B: Got it!</p>
-</blockquote>
-<p>英語では、動詞は省略可能？</p>
-<blockquote>
-<p>Nice weather today.<br />
-Perfect timing.<br />
-No problem.</p>
-</blockquote>
-<p>は学校では、</p>
-<blockquote>
-<p>It is nice weather today.<br />
-It is perfect timing.<br />
-It is no problem.</p>
-</blockquote>
-<p>こう言うということか？</p>
 <hr />
-<h2
-id="プロセス文法モデル-process-grammar-model-とは">プロセス文法モデル
-(Process Grammar Model) とは？</h2>
+<h2 id="観察方法">3. 観察方法</h2>
 <ul>
-<li>人間の言語は、即時文法と調整文法の二つの文法から成る。</li>
-<li>即時文法は、反応の時間順・注意順・処理順を決める。</li>
-<li>調整文法は、意味の構成・役割の分化・時間の整理を決める。</li>
+<li>対象テキスト：『古今和歌集』</li>
+<li>対象語：春・秋・梅・桜・鴬・時鳥</li>
+<li>cw モデル：M01、M16</li>
+<li>idf は古今集全体から計算する。</li>
 </ul>
 <hr />
-<h2 id="即時文法immediate-grammar-ig">即時文法(immediate grammar,
-IG)</h2>
+<h3 id="z-閾値による絞り込み">z 閾値による絞り込み</h3>
+<p>閾値 <span class="math inline">\(z_0\)</span> を設定し、</p>
+<p><span class="math display">\[
+z \geq z_0
+\]</span></p>
+<p>を満たす pair を残存 edge とする。</p>
 <ul>
-<li><span
-class="red">反応</span>のタイミング、先行発話、注意の共有、立場の表明などに関わる法則性。</li>
-<li>破ると即座に通じなくなる、変更不可能な拘束。</li>
-<li>例: 「そんなこと言ったって」「えっ」「…で？」</li>
-<li>敬語、敬称、丁寧語の使い方も、即時文法の一部と考えられる。</li>
+<li>残存 edge：閾値以上の pair</li>
+<li>残存 node：残存 edge の少なくとも一つに接続する語</li>
 </ul>
-<h3 id="q.-即座に通じなくなるとはどういうことですか">Q.
-即座に通じなくなるとはどういうことですか？</h3>
-<h3
-id="q.-敬語敬称丁寧語の使い方も即時文法の一部と考えられる理由は何ですか">Q.
-敬語、敬称、丁寧語の使い方も、即時文法の一部と考えられる理由は何ですか？</h3>
+<p><span class="math inline">\(z_0\)</span>
+を段階的に上昇させ、以下を観察する。</p>
+<ol type="1">
+<li>edge の残存数・残存率</li>
+<li>node の残存数・残存率</li>
+<li>残存する語の語彙的構成</li>
+<li>ネットワーク上の局所構造と原歌との対応</li>
+</ol>
 <hr />
-<h2 id="調整文法adjustive-grammar-ag">調整文法(adjustive grammar,
-AG)</h2>
+<h3 id="使用するツール">使用するツール</h3>
 <ul>
-<li>主体の明示、役割分化、時間配置、再解釈可能性、などに関わる法則性。</li>
-<li>破ると解釈不能になる、変更不可能な拘束。</li>
-<li>例: 「私はあなたがずっと好きでした」</li>
-</ul>
-<hr />
-<h2 id="重要な概念">重要な概念</h2>
-<ul>
-<li><strong>即時言語</strong>: 反応として生じる言語: 連鎖構造</li>
-<li><strong>調整言語</strong>: 熟考ののち構成される言語: 文・構文</li>
-<li><strong>即時文法</strong>: 即時言語に関わる法則性</li>
-<li><strong>調整文法</strong>: 調整言語に関わる法則性</li>
-<li><strong>即時表現</strong>: 即時文法に従う表現</li>
-<li><strong>調整表現</strong>: 調整文法に従う表現</li>
+<li><a href="https://github.com/yamagen/cw-tools">cw-tools</a></li>
 </ul>
 <hr />
-<h2 id="即時文法-vs-調整文法の対比">即時文法 vs 調整文法の対比</h2>
+<h2 id="結果">4. 結果</h2>
+<h3 id="edge-と-node-の残存率">4.1 edge と node の残存率</h3>
+<p>M16「梅」：全 2,123 edges、143 nodes</p>
+<p>Table 3: M16「梅」における z 閾値と edge・node の残存数・残存率</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span
+class="math inline">\(z\)</span></th>
+<th style="text-align: right;">Edges</th>
+<th style="text-align: right;">Edges (%)</th>
+<th style="text-align: right;">Nodes</th>
+<th style="text-align: right;">Nodes (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0.52</td>
+<td style="text-align: right;">599</td>
+<td style="text-align: right;">28.2</td>
+<td style="text-align: right;">140</td>
+<td style="text-align: right;">97.9</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.02</td>
+<td style="text-align: right;">352</td>
+<td style="text-align: right;">16.6</td>
+<td style="text-align: right;">129</td>
+<td style="text-align: right;">90.2</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.52</td>
+<td style="text-align: right;">178</td>
+<td style="text-align: right;">8.4</td>
+<td style="text-align: right;">99</td>
+<td style="text-align: right;">69.2</td>
+</tr>
+<tr>
+<td style="text-align: right;">2.02</td>
+<td style="text-align: right;">78</td>
+<td style="text-align: right;">3.7</td>
+<td style="text-align: right;">59</td>
+<td style="text-align: right;">41.3</td>
+</tr>
+<tr>
+<td style="text-align: right;">2.52</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">1.3</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">17.5</td>
+</tr>
+<tr>
+<td style="text-align: right;">3.02</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">6.3</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><span class="math inline">\(z\)</span> 閾値の上昇にともなって edge
+は急速に減少する。</li>
+<li>一方、node は比較的緩やかに減少する。</li>
+<li><span class="math inline">\(z \geq 1.02\)</span> では、edge は 16.6%
+に減少するが、 node は 90.2% 残存する。</li>
+</ul>
+<p><strong>pair が大幅に減少しても、それらを構成する語が
+同じ割合で失われるわけではない。</strong></p>
+<hr />
+<h3 id="内容語比率">4.2 内容語比率</h3>
+<p>Table 4: z 閾値における内容語比率</p>
 <table>
 <colgroup>
+<col style="width: 8%" />
 <col style="width: 10%" />
-<col style="width: 42%" />
-<col style="width: 46%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
 </colgroup>
 <thead>
 <tr>
-<th>カテゴリ</th>
-<th>即時文法</th>
-<th>調整文法</th>
+<th style="text-align: left;">Model</th>
+<th style="text-align: left;">Target</th>
+<th style="text-align: right;"><span class="math inline">\(z \geq
+0.5\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(z \geq
+1.0\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(z \geq
+1.5\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(z \geq
+2.0\)</span></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>名詞止め</td>
-<td>ちょうど今、カレーうどん、できたところ。</td>
-<td>カレーうどんがちょうど今、できたところです。</td>
+<td style="text-align: left;">M01</td>
+<td style="text-align: left;">春</td>
+<td style="text-align: right;">0.802</td>
+<td style="text-align: right;">0.799</td>
+<td style="text-align: right;">0.779</td>
+<td style="text-align: right;">0.727</td>
 </tr>
 <tr>
-<td></td>
-<td>いわば、音楽でいうと楽譜。</td>
-<td>これは、音楽における楽譜に相当します。</td>
+<td style="text-align: left;">M01</td>
+<td style="text-align: left;">秋</td>
+<td style="text-align: right;">0.809</td>
+<td style="text-align: right;">0.809</td>
+<td style="text-align: right;">0.804</td>
+<td style="text-align: right;">0.793</td>
 </tr>
 <tr>
-<td></td>
-<td>午後は、雨。</td>
-<td>午後は、雨です。</td>
+<td style="text-align: left;">M01</td>
+<td style="text-align: left;">梅</td>
+<td style="text-align: right;">0.676</td>
+<td style="text-align: right;">0.701</td>
+<td style="text-align: right;">0.674</td>
+<td style="text-align: right;">0.700</td>
 </tr>
 <tr>
-<td></td>
-<td>お昼は、マクドナルドで。</td>
-<td>お昼は、マクドナルドで食べます。</td>
+<td style="text-align: left;">M01</td>
+<td style="text-align: left;">桜</td>
+<td style="text-align: right;">0.707</td>
+<td style="text-align: right;">0.691</td>
+<td style="text-align: right;">0.689</td>
+<td style="text-align: right;">0.691</td>
 </tr>
 <tr>
-<td></td>
-<td>図書館で、勉強。</td>
-<td>今日は、図書館で勉強します。</td>
+<td style="text-align: left;">M01</td>
+<td style="text-align: left;">鴬</td>
+<td style="text-align: right;">0.676</td>
+<td style="text-align: right;">0.664</td>
+<td style="text-align: right;">0.652</td>
+<td style="text-align: right;">0.644</td>
 </tr>
 <tr>
-<td>重要語が先</td>
-<td>どうですか、私の説明は？</td>
-<td>私の説明は、適切に伝わっていますでしょうか？</td>
+<td style="text-align: left;">M01</td>
+<td style="text-align: left;">時鳥</td>
+<td style="text-align: right;">0.738</td>
+<td style="text-align: right;">0.730</td>
+<td style="text-align: right;">0.699</td>
+<td style="text-align: right;">0.736</td>
 </tr>
 <tr>
-<td>副詞のみ</td>
-<td>確かに。</td>
-<td>確かに、その指摘は妥当です。</td>
+<td style="text-align: left;">M16</td>
+<td style="text-align: left;">春</td>
+<td style="text-align: right;">0.807</td>
+<td style="text-align: right;">0.812</td>
+<td style="text-align: right;">0.815</td>
+<td style="text-align: right;">0.811</td>
 </tr>
 <tr>
-<td>指示詞のみ</td>
-<td>これが、こうなる。</td>
-<td>この要素が、このように変化します。</td>
+<td style="text-align: left;">M16</td>
+<td style="text-align: left;">秋</td>
+<td style="text-align: right;">0.817</td>
+<td style="text-align: right;">0.831</td>
+<td style="text-align: right;">0.831</td>
+<td style="text-align: right;">0.834</td>
+</tr>
+<tr>
+<td style="text-align: left;">M16</td>
+<td style="text-align: left;">梅</td>
+<td style="text-align: right;">0.671</td>
+<td style="text-align: right;">0.680</td>
+<td style="text-align: right;">0.740</td>
+<td style="text-align: right;">0.783</td>
+</tr>
+<tr>
+<td style="text-align: left;">M16</td>
+<td style="text-align: left;">桜</td>
+<td style="text-align: right;">0.710</td>
+<td style="text-align: right;">0.713</td>
+<td style="text-align: right;">0.726</td>
+<td style="text-align: right;">0.791</td>
+</tr>
+<tr>
+<td style="text-align: left;">M16</td>
+<td style="text-align: left;">鴬</td>
+<td style="text-align: right;">0.681</td>
+<td style="text-align: right;">0.680</td>
+<td style="text-align: right;">0.706</td>
+<td style="text-align: right;">0.758</td>
+</tr>
+<tr>
+<td style="text-align: left;">M16</td>
+<td style="text-align: left;">時鳥</td>
+<td style="text-align: right;">0.743</td>
+<td style="text-align: right;">0.756</td>
+<td style="text-align: right;">0.761</td>
+<td style="text-align: right;">0.829</td>
 </tr>
 </tbody>
 </table>
-<hr />
-<h2
-id="関連する図を先に示しておきます">関連する図を先に示しておきます。</h2>
-<h3 id="これらの土台となる基礎概念は">これらの土台となる基礎概念は</h3>
 <ul>
-<li><strong>時間</strong></li>
-<li><strong>反応</strong></li>
+<li>M01：内容語比率の変化は一定しない。</li>
+<li>M16：高い <span class="math inline">\(z\)</span>
+領域ほど内容語比率が高くなる傾向がある。</li>
 </ul>
-<p>…ということは物理法則が存在するということ
-申し訳ないが、人間の言語は物理法則に従う</p>
+<h2 id="m16-は品詞情報を直接参照していない"><strong>M16
+は品詞情報を直接参照していない。</strong></h2>
 <hr />
-<!--
-## この講義で用いられる図は次の4つ。
-
-1. 時間幅とその幅の中で起こることを示す図
-
-   全体像と即時文法、調整文法の位置づけを示す。
-   即時は反応、調整は文の表出。
-
-2. 即時言語と調整言語の違いを示す図
-
-   反応が言語の原型であり、文は反応を整えるための道具であることを示す。
-
-3. 調整文法での表現が道具化され、即時言語で用いられる調整言語の実例
-4. 即時文法を調整言語で使用したときの効果あるいはその逆の図
-
----
-
-## メディアの操作が面倒なので、...
-
-はじめに関連する映像と例文をごらんいただきます。
-
-- Rick Wakeman - The other side of Rick Wakeman (1975): YouTube/Spotify
-- NBC Sitcom "Friends" Season 1 Episode 1: YouTube/Netflix
-
----
-
-
-## この講義で用いられる例はつぎののようなもの。
-
-1. 日常会話でもちいられる例
-2. 古典文学でもちいられる例
-3. 英語で用いられる例
-
----
-
-## この講義で用いられるコンピュータプログラム
-
-- Mark.V.Shaney: https://en.wikipedia.org/wiki/Markov_chain#Mark.V.Shaney
-
-  テキスト生成のためのマルコフ連鎖プログラム。
-
-- 「吾輩は猫である」夏目漱石: 青空文庫
-- O'Henry "The Gift of the Magi": Project Gutenberg
-
-  の二つのテキストを学習させて、生成されたテキストを例として用いる。
-
----
--->
-<h2
-id="この講義で用いられる重要概念はつぎの4つ">この講義で用いられる重要概念はつぎの4つ。</h2>
-<ol type="1">
-<li>二重過程理論</li>
-<li>反応</li>
-<li>連鎖構造</li>
-<li>時間圧</li>
-</ol>
-<h2
-id="それではまずプロセス文法モデルの概略図を">それではまず、プロセス文法モデルの概略図を…</h2>
-<hr />
+<h3 id="高い-z-領域に残るネットワーク">4.3 高い z
+領域に残るネットワーク</h3>
+<h4 id="春-spring">春 (spring)</h4>
 <figure>
-<img src="images/pgm-processing-dominance-standalone.svg"
-alt="図1 プロセス文法モデルの概略図" />
-<figcaption aria-hidden="true">図1
-プロセス文法モデルの概略図</figcaption>
+<img src="figures/cw-haru-203.png" alt="Figure 3: PPD「春」の例" />
+<figcaption aria-hidden="true">Figure 3: PPD「春」の例</figcaption>
 </figure>
 <hr />
-<h2 id="即時は赤い線"><span class="red">即時</span>は赤い線。</h2>
-<ul>
-<li>微分局所</li>
-<li>短時間→構造を見る</li>
-<li>言語の立ち上がり どう始まるか、どう変わるか、どう終わるか</li>
-<li>変化の構造…時間圧による制約において言語はどうなっているか</li>
-<li>反応の構造 →おそらく、ツリー構造ではない</li>
-</ul>
-<h2 id="調整は青い線"><span class="blue">調整</span>は青い線。</h2>
-<ul>
-<li>積分全体</li>
-<li>長時間→意味を見る</li>
-<li>言語の構築
-どう意味が構築されるか、どう役割が分化するか、どう時間が整理されるか</li>
-<li>意味の構造…時間圧による制約において意味はどうなっているか</li>
-<li>意味の構造 →おそらく、ツリー構造である</li>
-</ul>
-<h2
-id="時間幅とその幅の中で起こること">時間幅とその幅の中で起こること</h2>
-<table>
-<thead>
-<tr>
-<th>時間幅</th>
-<th>数学</th>
-<th>物理の意味</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>短時間</td>
-<td>微分</td>
-<td>局所変化・生成プロセス</td>
-</tr>
-<tr>
-<td>長時間</td>
-<td>積分</td>
-<td>履歴・蓄積・安定構造</td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h2 id="基本の時間積分">基本の時間積分</h2>
-<p>ある時間的プロセス (f(t)) があるとして：</p>
-<p><span class="math display">\[
-\int_{0}^{T} f(t),dt
-\]</span></p>
-<p>これは：</p>
-<blockquote>
-<p>0 から (T) までの履歴の蓄積</p>
-</blockquote>
-<p>を意味する。</p>
-<hr />
-<h2 id="時間が無限大">時間が無限大</h2>
-<p><span class="math display">\[
-T \to \infty
-\]</span></p>
-<p>を取ると：</p>
-<p><span class="math display">\[
-\lim_{T \to \infty}
-\int_{0}^{T} f(t),dt
-\]</span></p>
-<blockquote>
-<p>長時間にわたる総蓄積 （履歴・経験・安定化）</p>
-</blockquote>
-<table>
-<thead>
-<tr>
-<th>時間幅</th>
-<th>数学</th>
-<th>物理の意味</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>短時間</td>
-<td>微分</td>
-<td>局所変化・生成</td>
-</tr>
-<tr>
-<td>長時間</td>
-<td>積分</td>
-<td>履歴・蓄積</td>
-</tr>
-</tbody>
-</table>
-<p>これを式で並べるなら：</p>
-<h3 id="短時間即時">短時間（即時）</h3>
-<p><span class="math display">\[
-\frac{dx}{dt}
-\]</span></p>
-<p>→ 局所変化 → 即時的処理</p>
-<hr />
-<h3 id="長時間履歴">長時間（履歴）</h3>
-<p><span class="math display">\[
-\int_0^T f(t),dt
-\]</span></p>
-<p>さらに：</p>
-<p><span class="math display">\[
-T \to \infty
-\]</span></p>
-<p>→ 安定構造・道具化</p>
-<p><span class="math display">\[
-\text{Immediate} \sim \frac{d}{dt}
-\qquad
-\text{Adjustive} \sim \int_0^{T} dt
-\]</span></p>
-<p>そして最後に：</p>
-<p><span class="math display">\[
-T \to \infty
-\]</span></p>
-<ul>
-<li>微分 → 局所情報のみ必要</li>
-<li>積分 → 全履歴を参照</li>
-</ul>
-<blockquote>
-<p>時間幅 = 必要な記憶量</p>
-</blockquote>
-<ul>
-<li>即時文法（最小資源）</li>
-<li>調整文法（蓄積）</li>
-</ul>
-<hr />
-<h2
-id="時間幅が短かいほど必要な記憶量は少なくなる">時間幅が短かいほど、必要な記憶量は少なくなる</h2>
-<p>じゃ、逆は？</p>
-<p><span class="math display">\[
-\lim_{T \to \infty}
-\int_0^T f(t),dt
-\]</span></p>
-<p>これは、</p>
-<ul>
-<li>微分（瞬間）</li>
-<li>積分（履歴）</li>
-<li>時間幅</li>
-</ul>
-<p>の三つの概念を同時に表す式。</p>
-<h3 id="質問">質問</h3>
-<ul>
-<li>Q. 反応の構造がツリー構造でなければ、どのような構造になるか？</li>
-<li>Q. 時間圧による制約に即した言語の構造はどのようなものか？</li>
-</ul>
-<hr />
-<p>表1: 時間幅とその幅の中で起こること</p>
-<table>
-<thead>
-<tr>
-<th>時間幅</th>
-<th>主な活動</th>
-<th>資源</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>極小</td>
-<td>即時反応</td>
-<td>最小</td>
-</tr>
-<tr>
-<td>短</td>
-<td>連鎖形成</td>
-<td>低</td>
-</tr>
-<tr>
-<td>中</td>
-<td>調整・再布置</td>
-<td>中</td>
-</tr>
-<tr>
-<td>長</td>
-<td>道具化</td>
-<td>高（反復）</td>
-</tr>
-<tr>
-<td>最大</td>
-<td>理論化・記述</td>
-<td>最大</td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h2 id="時間幅が短かいほど">時間幅が短かいほど、</h2>
-<ul>
-<li>反応の構造は、時間圧による制約に強く縛られる</li>
-<li>言語の使用者はストラテジーでなく、<strong>生物学的な制約</strong>に従う</li>
-<li><strong>生物学的な制約</strong>に従えるようになる前段階では、ストラテジーも存在するかもしれないが、<strong>生物学的な制約に従えるようになった後は、ストラテジーは存在しない</strong>。</li>
-<li><strong>生物学的な制約に従う言語</strong>に即したアプローチでない練習は、時間圧のある状況では、効果がないか、逆効果になる可能性がある。</li>
-<li>ゆえに、これは<strong>言語の物理法則</strong>である。これまでの言語の文法とは別の法則性であると考えるべき。</li>
-</ul>
-<blockquote>
-<p><strong>Δt → 0</strong> は「瞬間化」の極限</p>
-</blockquote>
-<p>を表す。</p>
-<hr />
-<h2 id="即時文法と調整文法-基本の式">即時文法と調整文法: 基本の式</h2>
-<p>時間の幅がどんどん短かくなっていくという連続化</p>
-<p><span class="math display">\[
-\frac{\Delta x}{\Delta t}
-\]</span></p>
-<p><span class="math display">\[
-\Delta t \to 0
-\]</span></p>
-<p><span class="math display">\[
-\frac{dx}{dt}
-\]</span></p>
-<blockquote>
-<p>離散的変化 → 即時的変化（微分）</p>
-</blockquote>
-<hr />
-<h2 id="時間幅に依存する文法処理">時間幅に依存する文法処理</h2>
-<p><span class="math display">\[
-G(\Delta t)
-\]</span></p>
-<p>すると:</p>
-<p><span class="math display">\[
-\lim_{\Delta t \to 0} G(\Delta t)
-\]</span></p>
-<blockquote>
-<p>即時文法（Immediate Grammar）</p>
-</blockquote>
-<hr />
-<h2 id="資源を考慮する場合">資源を考慮する場合</h2>
-<p><span class="math display">\[
-R(\Delta t)
-\]</span></p>
-<p><span class="math inline">\(\Delta
-t\)</span>の時の処理資源とすると、</p>
-<p><span class="math display">\[
-\lim_{\Delta t \to 0} R(\Delta t) = R_{\min}
-\]</span></p>
-<blockquote>
-<p>時間幅がゼロに近づくほど、使える資源は最小になる</p>
-</blockquote>
-<p>❌ ゆっくり全部なんて考えていられない<br />
-⭕ わかりきったことは省略</p>
-<h3
-id="q.-時間幅がゼロに近づくほど使える資源は最小になるということはどのような意味ですか">Q.
-時間幅がゼロに近づくほど、使える資源は最小になるということは、どのような意味ですか？</h3>
-<p>…おそらく、どの言語でも…</p>
-<hr />
-<h2 id="極限式で書くなら">極限式で書くなら、</h2>
-<p><span class="math display">\[
-\lim_{\Delta t \to 0}
-\text{Grammar}(\Delta t)
-=
-\text{Immediate Grammar}
-\]</span></p>
-<p>それでは、逆に：</p>
-<p><span class="math display">\[
-\Delta t \to \infty
-\]</span></p>
-<p>すると？</p>
-<p><span class="math display">\[
-\lim_{\Delta t \to \infty}
-\text{Grammar}(\Delta t)
-=
-\text{Adjustive Grammar}
-\]</span></p>
-<h3 id="q.-時間幅が無限大になると私達は時間をどう捉えていますか">Q.
-時間幅が無限大になると、私達は時間をどう捉えていますか？</h3>
-<p>…おそらく、どの言語でも…</p>
-<hr />
-<h2 id="言語記述の本質">言語記述の本質</h2>
-<p>多くの理論は「状態」の記述</p>
-<blockquote>
-<p><strong>時間幅そのものをパラメータにした文法</strong></p>
-</blockquote>
-<ul>
-<li>文法 = 構造 ではなく</li>
-<li>文法 = 時間幅の関数</li>
-</ul>
-<hr />
-<h2
-id="時間幅が短かい処理に即した構造">時間幅が短かい処理に即した構造</h2>
-<ul>
-<li>Clause chain (linguistic observation)</li>
-<li>Markov chain (process model analogy)</li>
-</ul>
-<blockquote>
-<p>Aikhenvald, Alexandra Y. (2024) Clause Chaining in the Languages of
-the World, Oxford University Press<br />
-Norris, J. R. (1997) Markov Chains, Cambridge University Press Clancy,
-Patricia M. (2020) To Link or Not to Link: Clause Chaining in Japanese
-Narratives, Frontiers in Psychology, 10: 2908.</p>
-</blockquote>
-<p>利点は？</p>
-<ul>
-<li>反応の構造を、時間幅に即して、リニアに捉えられる</li>
-</ul>
-<h2 id="日本の研究者">日本の研究者</h2>
-<blockquote>
-<p>阪倉篤義 (1975) 文章と表現, 角川書店.<br />
-小松英雄 (2003) 仮名文の構文原理—増補版—, 笠間書院.<br />
-近藤泰弘 (2005) 平安時代語の副詞節の節連鎖構造について, 国語と国文学,
-82(11), 114-124.</p>
-</blockquote>
-<p>和文の文体は〈語りかけ〉を基調としている。その文章は、句節をつぎつぎと
-付け加えていく形をとって構成されており、各句節間の相互関係は、つねに
-必ずしも緊密でない。構文の基本原理は〈付かず離れず〉である。その特性
-は、発達の母胎となった和歌からの継承であり、また、口頭言語とも共通して
-いる。このような特性を持った構文を《連接構文》と命名する。 その対極は
-《拘束構文》である。(小松, 2003)</p>
-<ul>
-<li>阪倉
-(1975)は、和文の構成を「つけ足しつけ足ししながら」と表現し、</li>
-<li>小松 (2003)
-は「つぎつぎと継ぎたして構成される」と述べて、和歌や和文における節連鎖の特性を指摘している。このような表現は、文の構成が逐次的で柔軟であることを強調しており、各句節間の相互関係が必ずしも緊密でないことを示唆している。</li>
-<li>近藤 (2005)
-も「継ぎたされるわけであるので、結果としてできた複文においては、どれが主節でどれが従属節かというようなことは定義しにくい」と述べ、節の階層構造が曖昧であることを指摘している。</li>
-</ul>
-<p>言語使用が構文としての拘束ルールに従うよりも、
-心理学的に行為やイベントが想起される順に発話されることに自然に基づいている。</p>
-<hr />
-<h3 id="q.-連鎖構造の特徴は何ですか">Q. 連鎖構造の特徴は何ですか？</h3>
-<p>→各句節間の相互関係が必ずしも緊密でないこと</p>
-<p>Clause chain の例</p>
-<h3 id="隣接意味のみ成立する連鎖">「隣接意味のみ成立する連鎖」</h3>
-<ol type="1">
-<li>局所連関連鎖</li>
-<li>隣接限定連鎖</li>
-<li>局所意味連鎖</li>
-</ol>
-<h4 id="adjacency-based-clause-chain">adjacency-based clause chain</h4>
-<ul>
-<li>雨が降って、傘を買って、店員が忙しくて、レジが遅かった。</li>
-<li>原稿を書いて、肩が凝って、マッサージが混んでて、駅前が工事中だった。</li>
-</ul>
-<hr />
+<h4 id="秋-autumn">秋 (autumn)</h4>
 <figure>
-<img src="images/clause-chain-basic-standalone.svg"
-alt="図2 連鎖構造概略図" />
-<figcaption aria-hidden="true">図2 連鎖構造概略図</figcaption>
+<img src="figures/cw-aki-206.png" alt="Figure 4: PPD「秋」の例" />
+<figcaption aria-hidden="true">Figure 4: PPD「秋」の例</figcaption>
 </figure>
-<hr />
-<p>それでは、ひととおりの概略を説明したところで、
-いくつかの質問に答えていきましょう。</p>
-<hr />
+<p>いずれも <span class="math inline">\(z \simeq 2\)</span>
+まで絞り込んだ結果である。</p>
+<ul>
+<li>大部分の edge が除去される。</li>
+<li>node は半数近く残存する。</li>
+<li>春：花・桜・鶯</li>
+<li>秋：紅葉・立田</li>
+</ul>
+<p>対象語とよく知られた関係を持つ語が残存している。</p>
 <h3
-id="q1.-つぎのそれぞれは文ですか句点ピリオドをつけてもいいですか">Q1.
-つぎのそれぞれは文ですか？句点、ピリオドをつけてもいいですか？</h3>
-<ul>
-<li>日: そんなこと言ったって。</li>
-<li>英: Even if you say that.</li>
-</ul>
-<p>→ 日: 文ではないが、会話として成立<br />
-→ 英: 文ではないが、会話として成立</p>
-<p>文なら、</p>
-<ul>
-<li>日: そんなこと言ったって、できないものはできない。</li>
-<li>英: Even if you say that, I won’t change my mind.</li>
-</ul>
-<p>でも、「。」「.」をつけてもいいし、つけている例も現実にある。</p>
-<p>構造的未完結 + 語用論的完結</p>
+id="局所構造を抽出するための個別のパラメータ調整は行っていない"><strong>局所構造を抽出するための個別のパラメータ調整は行っていない。</strong></h3>
 <hr />
-<h3 id="q2.-じゃ人間は会話として完結させている言語とは何か">Q2.
-じゃ、人間は会話として完結させている「言語」とは何か？</h3>
+<h2 id="考察">5. 考察</h2>
+<h3 id="分布形と語彙的構成">5.1 分布形と語彙的構成</h3>
 <ul>
-<li><p>人間の言語は「文」ではない</p>
-<p>文や構文は、あとから切り出された一側面</p></li>
+<li>M01 と M16 の PPD は類似した分布形を示す。</li>
+<li>一方、高い <span class="math inline">\(z\)</span>
+領域に残る語の構成は異なる。</li>
+<li>M16 では品詞情報を直接参照せずに、内容語が多く残る。</li>
 </ul>
+<p><strong>分布形の生成機構と、重み付けによって選ばれる語の性質は
+区別して考える必要がある。</strong></p>
 <hr />
-<h3 id="q3.-文では説明できないものの例をあげよ">Q3.
-文では説明できないものの例をあげよ。</h3>
-<ul>
-<li>「えっ」</li>
-<li>「そんなこと言ったって」</li>
-<li>「だから？」</li>
-<li>「まさか」</li>
-<li>「…で？」</li>
-</ul>
-<hr />
-<h3 id="q4.-これらはなぜ文ではないのか">Q4.
-これらはなぜ文ではないのか。</h3>
-<ul>
-<li>S → NP VP ではない</li>
-<li>命題を作らない</li>
-<li>真偽を問えない</li>
-</ul>
-<p><span class="red">それでも会話を前に進める</span></p>
-<blockquote>
-<p><strong>言語として最も頻繁に使われ、
-もっとも人間的な部分が、「文」の定義から外れている</strong></p>
-</blockquote>
-<hr />
-<h3 id="q5.-では文ではなくて人間は何を発しているのか">Q5.
-では、文ではなくて、人間は何を発しているのか</h3>
-<blockquote>
-<ol type="1">
-<li>相手の行為を受け取る</li>
-<li>自分の状態・立場・予測と照合する</li>
-<li>ずれ・同調・違和感を感じる</li>
-<li>それを即座に外に出す</li>
-</ol>
-</blockquote>
-<p>Interactional Cognitive Science</p>
-<ul>
-<li><strong>会話分析（Conversation Analysis）</strong> Harvey
-Sacks、Emanuel Schegloff、Gail Jefferson …</li>
-</ul>
-<p>発話を「構造物」ではなく「次の行為を呼び込む装置」として扱った。
-たとえば質問が出ると回答が期待される。
-このとき人間は、受け取り、状況と照合し、ずれを感じ取り、ほぼ無遅延で応答。</p>
-<ul>
-<li><strong>生態学的知覚論（ecological psychology）</strong> James J.
-Gibson</li>
-</ul>
-<p>人間は世界を内部表象で計算してから動くのではなく、
-「行為可能性（<span
-class="red">affordance</span>）」を直接知覚する。</p>
-<p>順序に注目…</p>
-<ul>
-<li>行為を知覚する</li>
-<li>自分との関係として意味が立ち上がる</li>
-<li>行為の方向が決まる</li>
-</ul>
-<p>「感じる → 出す」回路…計算中心ではなく結合中心のモデル</p>
-<ul>
-<li><strong>予測処理（predictive processing）</strong></li>
-</ul>
-<p>Karl Friston:
-この考えでは脳は常に予測を立て、外界との誤差（prediction
-error）を最小化</p>
-<hr />
-<h2 id="三領域において同じ現象に収束">三領域において同じ現象に収束</h2>
-<ul>
-<li>会話分析 → 行為連鎖としての言語</li>
-<li>生態心理学 → 直接知覚と即応</li>
-<li>予測処理 → ずれの検出と修正</li>
-</ul>
-<p>「思考 → 発話」モデルではなく、<strong>結合 → 感知 →
-放出</strong></p>
-<p>「完成した文を作る装置」 「状況と結びついた反応システム」</p>
-<p>研究的に見ると、この形はむしろ次の方向に伸びやすい：</p>
-<ul>
-<li>状態遷移モデル</li>
-<li>マルコフ的記述</li>
-<li>行為連鎖グラフ</li>
-</ul>
-<p>→ 観察による抽象化が導き出した。</p>
-<p><strong>言語行動が時間の中でどう立ち上がるかを規定する最小構造</strong></p>
-<ul>
-<li>従来の多くの文法理論</li>
-</ul>
-<blockquote>
-<p>文がある → 構造がある → 生成される<br />
-行為を受ける → 状態と結合する → 偏差が生じる → 外化される</p>
-</blockquote>
-<hr />
-<h3 id="q6.-では従来の言語理論とは何が違うのですか">Q6.
-では従来の言語理論とは何が違うのですか？</h3>
-<p>生成モデルではなく遷移モデル</p>
-<blockquote>
-<p>意味を「組み立てて」から話すのではなく、 <span
-class="red">反応してしまったものが言語になる</span></p>
-</blockquote>
-<p>〈呼吸〉によって区切られる単位が、この小論にいうところの《句節》にほかならない。ひとつの句節のあとにつぎの句節を継ぎたし、そのあとに、さらに句節を継ぎたす、という過程の連鎖として、和文の文章は綴られている。その点においては、口頭言語と構文上の重要な特性を共有しているといってよい。ただし、それは、あくまでも、文体の構成原理についてのことであって、和文の文章が、乱雑に綴られたまま推敲を経ていないことを意味するものではない。
-(小松, 2003: p.252)</p>
-<hr />
-<h3 id="q7.-では言語を再定義するとどうなる">Q7.
-では「言語」を再定義するとどうなる？</h3>
-<p>人間の言語とは、</p>
-<blockquote>
-<p><strong>他者の行為に対する <span class="red">即時的な反応</span>を、
-社会的に共有可能な形で 外在化する仕組みである。</strong></p>
-</blockquote>
+<h3 id="局所構造と原歌との対応">5.2 局所構造と原歌との対応</h3>
+<h4 id="梅-plum">梅 (plum)</h4>
 <figure>
-<img src="./images/main-fig01-ja.svg"
-alt="図3:プロセス文法モデルにおける即時的な反応" />
-<figcaption
-aria-hidden="true">図3:プロセス文法モデルにおける即時的な反応</figcaption>
+<img src="figures/cw-tools-ume01.png" alt="Figure 5: PPD「梅」の例" />
+<figcaption aria-hidden="true">Figure 5: PPD「梅」の例</figcaption>
 </figure>
-<hr />
-<h3 id="q8.-この言語の定義には何が存在しないか">Q8.
-この「言語の定義」には何が存在しないか？</h3>
-<ul>
-<li>文、構文、単語、品詞、文字、… など
-<strong>従来の言語理論の中心的要素が存在しない</strong>。</li>
-</ul>
-<p>…すなわち、</p>
-<ul>
-<li>C と D は<span class="red">従来の言語</span>以前</li>
-<li>E で初めて従来の言語のような形を取る</li>
-<li>その形が「文」になることもあるし、ならないこともある</li>
-</ul>
-<hr />
-<h3 id="q9.-じゃ文法はどこに位置する">Q9.
-じゃ、文法はどこに位置する？</h3>
-<p>文法は<strong>反応の連鎖</strong>の中にあり、…</p>
-<ul>
-<li>文法 = 反応の痕跡が安定的に再利用されるようになった規則</li>
-<li>よく使われ、よく通った反応が型として固定されたもの</li>
-</ul>
-<p>i.e. 文法は、<strong>反応の連鎖の中で形成される踏み跡</strong>である。</p>
-<ul>
-<li>『森の中に形成される踏み跡（tracks in a
-forest）』日本語の『獣道』</li>
-<li>『道具化』 Toolification</li>
-</ul>
-<p>Nielsen and Christiansen (2026), Evidence for the Representation of
-Non-Hierarchical Structures in Language, Nature Human Behaviour</p>
-<hr />
-<h3 id="q10.-そんなこと言ったっては文か">Q10.
-「そんなこと言ったって」は文か？</h3>
+<p>古今集 36 番歌</p>
 <blockquote>
-<p><strong>No! 文ではない。</strong></p>
+<p>鴬のかさにぬふてふ梅花<br />
+おりてかさゝん老かくるやと</p>
 </blockquote>
-<p>文でなければ、言語ではないのか？</p>
+<p>古今集 1081 番歌</p>
 <blockquote>
-<p><strong>人と人をつなぎ、次の行為を引き起こすなら、それは言語である。</strong></p>
-</blockquote>
-<p>この考え方は - 反応が言語の原型である -
-文は反応を整えるための道具である</p>
-<hr />
-<h3 id="q11.-じゃ文は人間は本当に文を話していないの">Q11.
-じゃ、文は？人間は本当に文を話していないの？</h3>
-<blockquote>
-<p>No! 話せはするが、通常は、<strong>文を話していない</strong>。</p>
-</blockquote>
-<p>じゃ、言語は、文が根底じゃないのかぁ？</p>
-<blockquote>
-<p><strong>反応</strong>から言語は始まっている。</p>
-</blockquote>
-<p>S → NP VP や UD
-は言語の中心ではなく、<strong>周縁の整理</strong>だった。</p>
-<hr />
-<h3
-id="q12.-でも私はあなたがずっと好きでしたって言語じゃないですか">Q12.
-でも「私はあなたがずっと好きでした」って言語じゃないですか。</h3>
-<blockquote>
-<p>はい、言語です。 ただしそれは、 反応そのものではなく、
-反応を時間をかけて整えた言語である。</p>
-</blockquote>
-<hr />
-<h3 id="q13.-何が違う">Q13. 何が違う？</h3>
-<p>この文には、次の特徴があります。</p>
-<ul>
-<li>主語や対象が明示されている</li>
-<li>時間が整理されている</li>
-<li>感情が<strong>叙述</strong>に変換されている</li>
-<li>相手に誤解されないように配慮されている</li>
-</ul>
-<ol type="1">
-<li>即時的な「えっ」「…」を通り過ぎたあとに、</li>
-<li>言語として再構成された発話</li>
-<li>「えっ」と「私は…」は<strong>層が違う</strong>。</li>
-</ol>
-<hr />
-<h3 id="q13.-どのような層の違いですか">Q13.
-どのような層の違いですか？</h3>
-<table>
-<thead>
-<tr>
-<th>層</th>
-<th>例</th>
-<th>性質</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>即時反応</td>
-<td>えっ／…／そんなこと言ったって</td>
-<td>非叙述・非命題</td>
-</tr>
-<tr>
-<td>反応の整理</td>
-<td>だから無理だと思う</td>
-<td>部分的叙述</td>
-</tr>
-<tr>
-<td>再構成された言語</td>
-<td>私はあなたがずっと好きでした</td>
-<td>命題・文</td>
-</tr>
-</tbody>
-</table>
-<p>どれも <strong>言語</strong>だが、
-<strong>同じ種類の言語ではない</strong>。</p>
-<ul>
-<li>岩崎勝一UCLA</li>
-</ul>
-<hr />
-<h3 id="q14.-なぜ私はあなたがずっと好きでしただけが文なんですか">Q14.
-なぜ「私はあなたがずっと好きでした」だけが「文」なんですか？</h3>
-<p>「私はあなたがずっと好きでした」は、</p>
-<pre><code>間違って伝わってはいけない / 言い逃れができない / 記憶に残る / 相手の人生を変えうる</code></pre>
-<p>そういう場面で使われます。</p>
-<pre><code>即時反応の曖昧さ / 途中で切れる感じ</code></pre>
-<p>は <strong>許されない</strong>。そのため、</p>
-<blockquote>
-<p>文法・主語・時間・構文が総動員される</p>
-</blockquote>
-<hr />
-<h3 id="q15.-総動員されると何がいいんですか">Q15.
-総動員されると何がいいんですか？</h3>
-<p>句構造規則があるからではなく、</p>
-<blockquote>
-<p><strong>厳格さを必要とする場面の反応だから、句構造規則が利用できる時間的余裕がある、確保できる</strong></p>
-</blockquote>
-<p>です。</p>
-<p>感情が先にあり、それを <strong>壊さずに渡すために</strong>
-文が選ばれている。</p>
-<hr />
-<h3 id="q16.-では言語には少なくとも二種類あるのですか">Q16.
-では、言語には少なくとも二種類あるのですか？</h3>
-<ul>
-<li>少なくとも二種類ある</li>
-<li>これまで一緒くたに扱われてきたものを分けただけ</li>
-<li>両方とも人間の言語</li>
-<li>ノイズや例外ではない</li>
-</ul>
-<hr />
-<h3 id="q17.-それは本物と偽物の関係ですか">Q17.
-それは本物と偽物の関係ですか？</h3>
-<p>人間の言語には、少なくとも</p>
-<ol type="1">
-<li>即時に噴き出す言語</li>
-<li>整えて差し出す言語</li>
-</ol>
-<p>の二種類がある。</p>
-<hr />
-<h3 id="q18.-本当は文が本物でその他は不要ではないですか">Q18.
-本当は、文が本物で、その他は不要ではないですか？</h3>
-<blockquote>
-<p><strong>No!
-文ではないけど、両方とも本物の言語。だけど、目的と性質が違う。</strong></p>
-</blockquote>
-<table>
-<thead>
-<tr>
-<th>観点</th>
-<th>即時の言語</th>
-<th>整えられた言語</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>発生</td>
-<td>反応として生じる</td>
-<td>熟考ののち構成される</td>
-</tr>
-<tr>
-<td>時間</td>
-<td>きわめて短い</td>
-<td>比較的長くてもよい</td>
-</tr>
-<tr>
-<td>形</td>
-<td>断片・途中・省略</td>
-<td>文・構文</td>
-</tr>
-<tr>
-<td>真偽</td>
-<td>問えないことが多い</td>
-<td>問える</td>
-</tr>
-<tr>
-<td>主語</td>
-<td>不要</td>
-<td>ほぼ必須</td>
-</tr>
-<tr>
-<td>文法</td>
-<td>使われるとは限らない</td>
-<td>総動員される</td>
-</tr>
-<tr>
-<td>例</td>
-<td>えっ／そんなこと言ったって</td>
-<td>私はあなたがずっと好きでした</td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h3 id="q19.-なぜ少なくとも二種類なのですか">Q19.
-なぜ「少なくとも二種類」なのですか?</h3>
-<p>二つに分けたのは、<strong>議論に必要な局所を取り上げただけ</strong>。実際には、<strong>連続体</strong>。</p>
-<ul>
-<li>途中まで即時、</li>
-<li>途中から整形、</li>
-<li>文だが即時的、</li>
-</ul>
-<blockquote>
-<p>二分法は本質ではない。</p>
-</blockquote>
-<hr />
-<h3 id="q20.-従来の言語理論ではどういう扱いだったか">Q20.
-従来の言語理論では、どういう扱いだったか？</h3>
-<ul>
-<li>「文」 「命題」 「述語構造」 が
-<strong>言語の代表例</strong>として扱われてきた。</li>
-</ul>
-<p>その結果、</p>
-<ul>
-<li>即時反応 / 途中で止まる発話 / 文でないが通じるもの、</li>
-</ul>
-<blockquote>
-<p>「例外」 「省略」 「不完全な文」</p>
-</blockquote>
-<p>として片付けられてきた。</p>
-<hr />
-<h3 id="q21.-ではその二種類の言語を何と呼びましょうか">Q21.
-では、その二種類の言語を何と呼びましょうか？</h3>
-<ul>
-<li><strong>即時言語</strong></li>
-<li><strong>構成言語</strong></li>
-</ul>
-<p>あるいは、</p>
-<ul>
-<li><strong>反応言語</strong></li>
-<li><strong>命題言語</strong></li>
-</ul>
-<p>重要なのは、</p>
-<blockquote>
-<p><strong>両方を含めて初めて人間の言語の全体像になる</strong></p>
-</blockquote>
-<hr />
-<h3 id="q22.-その二種類の言語は心理学的にも対応しますか">Q22.
-その二種類の言語は、心理学的にも対応しますか？</h3>
-<p>はい、対応した概念があります。</p>
-<h4 id="dual-process-theory二重過程理論">Dual Process
-Theory（二重過程理論）</h4>
-<p>人間の認知・意思決定には、二つの異なる過程があるとする理論</p>
-<p>Kahneman, D. (1973). Attention and effort. Englewood Cliffs, NJ:
-Prentice-Hall. Thinking Fast and Slow. publisher: Farrar, Straus and
-Giroux, New York (October 25, 2011).</p>
-<ul>
-<li><strong>System 1</strong>: 迅速で自動的、直感的な思考過程</li>
-<li><strong>System 2</strong>: ゆっくりで意識的、分析的な思考過程</li>
-</ul>
-<hr />
-<h3
-id="q23.-その二つのシステムは即時言語と構成言語にどう対応しますか">Q23.
-その二つのシステムは、即時言語と構成言語にどう対応しますか？</h3>
-<ul>
-<li><strong>System 1</strong>: 即時言語</li>
-<li><strong>System 2</strong>: 構成言語</li>
-</ul>
-<blockquote>
-<p>言語は一枚岩ではない。 即時に生きる言語と、整えて差し出す言語。
-どちらも人間の言語</p>
-</blockquote>
-<pre><code>...書きことばとか、話しことばとか、の議論じゃないんだぁ。</code></pre>
-<table>
-<colgroup>
-<col style="width: 40%" />
-<col style="width: 60%" />
-</colgroup>
-<thead>
-<tr>
-<th>System 1 発話例（即時的・直感的）</th>
-<th>System 2 発話例（慎重・調整的）</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>速い: 「うわっ、熱っ！」</td>
-<td>遅い:「やけどする温度ですから気をつけてください」</td>
-</tr>
-<tr>
-<td>潜在意識: 「なんか嫌な感じがする..」</td>
-<td>意識的:「この状況はリスク要因が多いですね」</td>
-</tr>
-<tr>
-<td>自動的: 「あ、どうぞどうぞ！」</td>
-<td>努力的:「お先にどうぞ、と言うべきかな..？」</td>
-</tr>
-<tr>
-<td>経験則: 「いつもこうだから同じでしょ」</td>
-<td>分析的:「過去5回のデータから見ても今回は違いそうだ」</td>
-</tr>
-<tr>
-<td>連想的: 「この匂い、なんか懐かしい」</td>
-<td>ルールベース:「これは〇〇理論のパターンに当てはまります」</td>
-</tr>
-<tr>
-<td>暗黙的: 「うん、まぁそんな感じ」</td>
-<td>明示的:「つまりAがBに影響してCという結果になります」</td>
-</tr>
-<tr>
-<td>感情的: 「もう無理！やだ！」</td>
-<td>論理的:「その方法には問題点が3つあります」</td>
-</tr>
-<tr>
-<td>直感的: 「なんか違う気がする」</td>
-<td>合理的:「コストとリスクを考えるとこちらのほうが妥当です」</td>
-</tr>
-<tr>
-<td>誤りやすい: 「たぶん大丈夫でしょ！」</td>
-<td>信頼性が高い:「複数のソースを確認した上で判断しました」</td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h3
-id="q24.-それぞれには人の力ではどうしようもない法則性はありますか">Q24.
-それぞれには人の力ではどうしようもない法則性はありますか。</h3>
-<ul>
-<li>両者とも「人には決められない、そして変えらない規則」だけでなく、</li>
-<li>破ると機能しなくなるタイプの法則性</li>
-</ul>
-<p>ただし、その性質は <strong>同じ種類ではない</strong>。</p>
-<blockquote>
-<p>即時言語の法則は〈生体・相互行為的〉であり、
-構成言語の法則は〈認知・社会的〉である。</p>
-</blockquote>
-<hr />
-<h3 id="q25.-即時言語にある変えられない法則性は具体的には何ですか">Q25.
-即時言語にある「変えられない法則性」は具体的には何ですか？</h3>
-<p>即時言語は、<strong>身体・注意・時間制約</strong>に強く縛られています。</p>
-<table>
-<thead>
-<tr>
-<th>法則</th>
-<th>内容</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>即時性制約</td>
-<td>反応は一定時間内に出なければ機能しない</td>
-</tr>
-<tr>
-<td>先行行為依存</td>
-<td>直前の発話・行為がなければ成立しない</td>
-</tr>
-<tr>
-<td>注意一貫性</td>
-<td>聞き手の注意が共有されていなければ無効</td>
-</tr>
-<tr>
-<td>スタンス必須</td>
-<td>立場・態度が必ず伴う</td>
-</tr>
-<tr>
-<td>非命題性</td>
-<td>真偽判断の対象にならない</td>
-</tr>
-</tbody>
-</table>
-<p>たとえば、</p>
-<ul>
-<li>「そんなこと言ったって」</li>
-<li>「えっ」</li>
-<li>「…で？」</li>
-</ul>
-<p>を、<strong>10分後に同じ形で言っても機能しない</strong>。
-これは「失礼だから」ではなく、<strong>即時言語の物理法則</strong>です。</p>
-<hr />
-<h3 id="q26.-即時言語の物理法則とは">Q26. 即時言語の物理法則とは？</h3>
-<p>即時言語の法則は「破る」と「起きる」</p>
-<p>即時言語では、</p>
-<ul>
-<li>規則を教えなくても</li>
-<li>誰も文法書を読まなくても</li>
-</ul>
-<p><strong>破ると即座に通じなくなる</strong>。</p>
-<blockquote>
-<p>規範ではなく <strong>制約（constraint）</strong></p>
-</blockquote>
-<hr />
-<h3 id="q27.-構成言語にある変えられない法則性とは">Q27.
-構成言語にある「変えられない法則性」とは？</h3>
-<p>構成言語は、<strong>共有・保存・再解釈</strong>のために最適化されている。</p>
-<table>
-<thead>
-<tr>
-<th>法則</th>
-<th>内容</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>再解釈可能性</td>
-<td>時間が経っても理解可能でなければならない</td>
-</tr>
-<tr>
-<td>主体明示圧</td>
-<td>誰が関与したかが明示されやすい</td>
-</tr>
-<tr>
-<td>役割分化</td>
-<td>主語・対象・行為が区別される</td>
-</tr>
-<tr>
-<td>時制整合</td>
-<td>出来事の時間関係が整理される</td>
-</tr>
-<tr>
-<td>責任帰属</td>
-<td>発話の責任が話者に帰る</td>
-</tr>
-</tbody>
-</table>
-<p>「私はあなたがずっと好きでした」は、</p>
-<ul>
-<li>明日読まれても 他人に引用されても 記録に残っても
-<strong>意味が崩れないように設計されている</strong>。</li>
-</ul>
-<hr />
-<h3 id="q28.-構成言語の法則も破ると壊れるんですか">Q28.
-構成言語の法則も「破ると壊れる」んですか？</h3>
-<p>構成言語で、主体が不明, 時間が曖昧, 役割が混線…</p>
-<blockquote>
-<p>「それ、どういう意味？」 「いつの話？」 「誰が？」</p>
-</blockquote>
-<p>という問いが不可避になります。</p>
-<p>これは社会的マナーではなく、<strong>構成言語の成立条件</strong>。</p>
-<hr />
-<h3 id="q29.-両者の法則性の違いを一枚で教えてください">Q29.
-両者の法則性の違いを一枚で教えてください。</h3>
-<table>
-<thead>
-<tr>
-<th>観点</th>
-<th>即時言語</th>
-<th>構成言語</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>法則の源</td>
-<td>身体・時間・相互行為</td>
-<td>認知・社会・記録</td>
-</tr>
-<tr>
-<td>変更可能性</td>
-<td>不可</td>
-<td>不可</td>
-</tr>
-<tr>
-<td>教育で変えられるか</td>
-<td>変えられない</td>
-<td>変えられない</td>
-</tr>
-<tr>
-<td>破ると</td>
-<td>即座に通じない</td>
-<td>解釈不能になる</td>
-</tr>
-<tr>
-<td>本質</td>
-<td>反応</td>
-<td>表明</td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h3 id="q30.-もう縛っているものはわかりますよね">Q30.
-もう縛っているものはわかりますよね？</h3>
-<blockquote>
-<p><strong>即時言語も構成言語も、自由ではない。ただし縛っているものが違う。</strong></p>
+<p>あをやきをかたいとによりて鴬の<br />
+ぬふてふかさは梅の花かさ</p>
 </blockquote>
 <ul>
-<li>即時言語は <strong>生き物としての制約</strong>に縛られ</li>
-<li>構成言語は <strong>社会的存在としての制約</strong>に縛られる</li>
-</ul>
-<p>どちらも、人間が勝手に変更できるルールではない。</p>
-<blockquote>
-<p><strong>言語の法則は、文法書の中ではなく、
-失敗すると通じなくなる地点に現れる。</strong></p>
-</blockquote>
-<hr />
-<h3 id="q31.-ではその二種類の言語を何と呼びましょうか">Q31.
-では、その二種類の言語を何と呼びましょうか？</h3>
-<ul>
-<li>構成言語ということばは構成主義、構造主義という先行する学問がある。</li>
-<li>これまでに、即時性との対で語られたことはない。</li>
-<li>調整の加えられたという意味で、<strong>調整言語</strong>と呼ぶのではどうか？</li>
+<li>共通する語：鴬・ぬふ・かさ・梅・花</li>
+<li>複数の和歌に共有されるトピックが局所構造として現れる。</li>
 </ul>
 <hr />
-<h3 id="q32.-調整言語と呼んだ方がよい理由はありますか">Q32.
-「調整言語」と呼んだ方がよい理由はありますか？</h3>
-<p>「構成言語」という語は、</p>
-<ul>
-<li>構成主義（constructivism）</li>
-<li>構造主義（structuralism）</li>
-<li>構文（construction grammar）</li>
-</ul>
-<p>などと<strong>強く連想的に結びつく</strong>ため、さけるべき。</p>
-<hr />
-<h3 id="q33.-他にも調整言語と呼んだ方がよい理由はありますか">Q33.
-他にも「調整言語」と呼んだ方がよい理由はありますか？</h3>
-<p>実態は「構成」ではなく「調整」</p>
-<p>「私はあなたがずっと好きでした」のタイプは、</p>
-<ul>
-<li>反応が<strong>ゼロから構成された</strong>わけではない</li>
-<li>即時的な情動・反応が<strong>先に存在</strong>している</li>
-<li>それを
-誰に/いつ/どの程度の明確さで/どの形で/出すかを<strong>調整</strong>している</li>
-</ul>
-<p>つまり本質は、</p>
-<blockquote>
-<p><strong>生成（construction）ではなく、調整（adjustment /
-calibration）</strong></p>
-</blockquote>
-<hr />
-<h3 id="q34.-他にも調整言語と呼んだ方がよい理由はありますか">Q34.
-他にも「調整言語」と呼んだ方がよい理由はありますか？</h3>
-<p>即時言語との関係が一目で分かる。</p>
-<table>
-<thead>
-<tr>
-<th>観点</th>
-<th>即時言語</th>
-<th>調整言語</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>出発点</td>
-<td>反応</td>
-<td>反応</td>
-</tr>
-<tr>
-<td>操作</td>
-<td>ほぼなし</td>
-<td>調整・整形</td>
-</tr>
-<tr>
-<td>時間</td>
-<td>瞬間</td>
-<td>熟成</td>
-</tr>
-<tr>
-<td>主体</td>
-<td>身体・注意</td>
-<td>社会的主体</td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h3 id="q35.-他にも調整言語と呼んだ方がよい理由はありますか">Q35.
-他にも「調整言語」と呼んだ方がよい理由はありますか？</h3>
-<ul>
-<li>理論的にも「調整」は中立で強い</li>
-<li>何かを否定しない 何かを絶対視しない プロセスを示す</li>
-<li>即時言語を下位に置かない</li>
-<li>調整言語を完成形としない</li>
-</ul>
-<blockquote>
-<p><strong>即時言語が「出てしまう言語」だとすれば、
-調整言語は「出すために整えた言語」である。</strong> 「構成言語」ではなく
-<strong>「調整言語」</strong></p>
-</blockquote>
-<hr />
-<h3 id="q36.-じゃその法則を即時文法と調整文法と呼んでいいですね">Q36.
-じゃ、その法則を「即時文法」と「調整文法」と呼んでいいですね？</h3>
-<blockquote>
-<p><strong>即時言語に関わる法則性を「即時文法」
-調整言語に関わる法則性を「調整文法」</strong></p>
-</blockquote>
-<p>と呼ぶことは、用語としても理論としても妥当</p>
-<hr />
-<h3 id="q37.-即時言語には文はないが即時文法と呼んでいいか">Q37.
-「即時言語」には「文」はないが、「即時文法」と呼んでいいか？</h3>
-<p>言語に関わる法則、拘束性をgrammar と呼んでいる。
-日本語にしてしまうと、文法って名称になるだけのこと。</p>
-<blockquote>
-<p>誰が決めたの？文法って？不明。</p>
-</blockquote>
-<blockquote>
-<p>「言語行為が成立するための変更不可能な拘束・法則性」</p>
-</blockquote>
-<p>という、<strong>はるかに広い概念</strong>で grammar
-を捉えているから。</p>
-<ul>
-<li>文がなくても/動詞がなくても/命題でなくても grammar は存在する。</li>
-</ul>
-<hr />
-<h3
-id="q38.-即時言語の法則性を即時文法と呼ぶ妥当性を教えてください">Q38.
-「即時言語」の法則性を「即時文法」と呼ぶ妥当性を教えてください。</h3>
-<p>即時言語は文でないことも、語順も比較的自由なこともあるが、…</p>
-<ul>
-<li>タイミングを外すと成立しない</li>
-<li>先行発話、状況がなければ意味を持たない</li>
-<li>注意のポイント・共有が崩れると無効になる</li>
-<li>立場(合意、異議)が伴わないと理解されない</li>
-</ul>
-<blockquote>
-<p><strong>規範ではなく拘束（constraints）</strong> →
-<strong>即時文法</strong>
-という命名は、<strong>内容に忠実</strong>です。</p>
-</blockquote>
-<hr />
-<h3 id="q39.-調整言語についても一応その妥当性を教えてください">Q39.
-「調整言語」についても一応、その妥当性を教えてください。</h3>
-<ul>
-<li><p>主体の明示、役割分化、時間配置、再解釈可能性、責任の所在</p>
-<p>といった制約が不可避。</p></li>
-<li><p>人が勝手に決めた規則ではない、そして破ると通じなくなる拘束</p></li>
-</ul>
-<p>従来「文法」と呼ばれてきたものの多くは、実際にはこの
-<strong>調整文法</strong>に属す。</p>
-<table>
-<thead>
-<tr>
-<th>レベル</th>
-<th>言語行為</th>
-<th>法則性</th>
-<th>形態</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>即時</td>
-<td>即時言語</td>
-<td>即時文法</td>
-<td>即時表現</td>
-</tr>
-<tr>
-<td>調整</td>
-<td>調整言語</td>
-<td>調整文法</td>
-<td>調整表現</td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h3 id="q40.-レベル-言語行為-法則性-形態で呼ぶことの利点は何ですか">Q40.
-「レベル 言語行為 法則性 形態」で呼ぶことの利点は何ですか？</h3>
-<p>この対応関係は、</p>
-<ul>
-<li>言語…産出物</li>
-<li>文法…拘束・法則</li>
-<li>表現…具体的な形態</li>
-</ul>
-<p>を混同しない、非常に健全な整理。</p>
-<p>英語の <em>grammar</em>
-の意味には、日本語の「文」のような要素は入っていない。</p>
-<hr />
-<h3 id="q41.-一般的に辞書に見られるgrammarとは何ですか">Q41.
-一般的に辞書に見られる<em>grammar</em>とは何ですか？</h3>
-<ol type="1">
-<li><strong>rules or principles</strong>: governing a language</li>
-<li><strong>structure</strong>… of a language</li>
-<li><strong>system</strong>: by which expressions are formed and
-interpreted</li>
-</ol>
-<p>ここで重要なのは、</p>
-<ul>
-<li><em>sentence</em> という語が入ることはあるが
-<strong>中心ではなく、例示的位置</strong></li>
-</ul>
-<blockquote>
-<p><em>grammar</em> ￢ sentence grammar</p>
-</blockquote>
-<hr />
-<h3 id="q42.-grammar-にはどんな具体例がありますか">Q42. <em>grammar</em>
-にはどんな具体例がありますか？</h3>
-<p>英語では、ごく自然に次のような言い方がある。</p>
-<blockquote>
-<p>discourse grammar, conversation grammar, interactional grammar,
-construction grammar, usage-based grammar…</p>
-</blockquote>
-<p>これらは、完全文、主語、述語などを前提にしていない。</p>
-<blockquote>
-<p><strong>文にならないものを含めて、それでも働いている規則性を扱う</strong></p>
-</blockquote>
-<hr />
-<h3
-id="q43.-即時文法調整文法-というと文法の研究者から叱られませんか">Q43.
-即時文法／調整文法 というと文法の研究者から叱られませんか？</h3>
-<p><strong>即時文法／調整文法</strong>という対は、</p>
-<ul>
-<li>language（産出）ではなく
-<strong>grammar（拘束）</strong>を問題にしている</li>
-<li>文か否かに縛られない</li>
-<li>生成・構成・構造といった既存用語の重力から自由</li>
-<li>二つの文法が<strong>機能分担している</strong>ことを自然に示せる</li>
-</ul>
-<hr />
-<h3
-id="q44.-即時文法調整文法って呼び名は先行研究から叱られませんか">Q44.
-即時文法／調整文法って呼び名は先行研究から叱られませんか？</h3>
-<ul>
-<li>先行研究を否定していない。</li>
-<li>そこに<strong>回収される必要もない</strong></li>
-<li>あくまで機能分担を問題として設定している。</li>
-</ul>
-<blockquote>
-<p>interactional / discourse / usage / performance online / offline
-competence / performance</p>
-</blockquote>
-<p>など、部分的に重なる議論はいくらでもあるが、</p>
-<blockquote>
-<p><strong>即時文法と調整文法を対立概念として明示的に立て両者の法則性を同格に扱う</strong></p>
-</blockquote>
-<p>という枠組みは、少なくとも主流ではなかった。</p>
-<hr />
-<h3 id="q45.-即時文法派調整文法派って派閥争いになりませんか">Q45.
-即時文法派／調整文法派って派閥争いになりませんか？</h3>
-<p>この二項対立は、正しい／間違い, 高級／低級, 本流／例外,
-の対立ではなく、</p>
-<ul>
-<li>即時文法がなければ言語は始まらない</li>
-<li>調整文法がなければ言語は残らない</li>
-</ul>
-<p>という <strong>機能的対立</strong>です。</p>
-<blockquote>
-<p>「どちらが本当の文法か」</p>
-</blockquote>
-<p>という不毛な議論には入らない。</p>
-<hr />
-<h3
-id="q46.-即時文法調整文法の2つの文法は常に排他関係にあるのでしょうか">Q46.
-即時文法／調整文法の2つの文法は常に排他関係にあるのでしょうか。</h3>
-<blockquote>
-<p><strong>即時文法と調整文法は排他的ではない。
-両者は恒常的に相互浸透し、互恵的な循環関係にある。</strong></p>
-</blockquote>
-<p>もし二つの文法が完全に排他的なら、</p>
-<ul>
-<li>即時文法 = 反応だけ</li>
-<li>調整文法 = 文だけ</li>
-</ul>
-<p>となりますが、現実の言語使用はそうなっていない。</p>
-<hr />
-<h3 id="q47.-ではどのような相互浸透互恵関係があるのですか">Q47.
-では、どのような相互浸透・互恵関係があるのですか？</h3>
-<ul>
-<li>調整された定型句が、即時に吐き出される</li>
-<li>即時的な間や沈黙が、調整された文の理解を支える</li>
-</ul>
-<p>という現象は、日常的に起きている。</p>
-<blockquote>
-<p><strong>二つの文法が常に「同時に」働いている</strong></p>
-</blockquote>
-<hr />
-<h3 id="q48.-その具体例を教えてください">Q48.
-その具体例を教えてください。</h3>
-<ul>
-<li>即時文法で反応する</li>
-<li>その後</li>
-<li>調整文法で内容を具体化する</li>
-<li>時間をかけて</li>
-<li>要素化・道具化もされる</li>
-<li>それらがまた即時文法で反応される</li>
-</ul>
-<p>即時言語は反応を切らさないことが重要で、調整言語は反応を壊さないことが重要。</p>
-<ul>
-<li>Phatic
-expressions（交信的表現）と呼ばれるものは、<strong>即時文法の道具化された例</strong>である。</li>
-</ul>
-<p>たとえば、</p>
-<ul>
-<li>「そんなこと言ったって」</li>
-<li>「おはようございます」</li>
-<li>「ありがとうございます」</li>
-<li>「ごめんなさい」</li>
-<li>「さようなら」</li>
-</ul>
-<p>は、<strong>即時文法の道具化された例</strong>である。</p>
-<hr />
-<h3 id="q49.-即時文法の要素化道具化とは何ですか">Q49.
-即時文法の要素化・道具化とは何ですか？</h3>
-<p>即時文法に基づく反応のうち、</p>
-<ul>
-<li>繰り返し使われ</li>
-<li>成功率が高く</li>
-<li>調整コストが低い</li>
-</ul>
-<blockquote>
-<p><strong>調整を経て、 再利用可能な道具として固定化</strong></p>
-</blockquote>
-<hr />
-<h3 id="q50.-要素化道具化の例を教えてください">Q50.
-要素化・道具化の例を教えてください。</h3>
-<ul>
-<li>「そんなこと言ったって」</li>
-<li>「だからって」</li>
-<li>「まあ」</li>
-<li>「要するに」</li>
-</ul>
-<blockquote>
-<p>即時文法の一部が、 調整文法によって部品化・モジュール化される</p>
-</blockquote>
+<h4 id="桜-cherry">桜 (cherry)</h4>
 <figure>
-<img src="./images/toolification-compression-standalone.svg"
-alt="図3: 道具化" />
-<figcaption aria-hidden="true">図3: 道具化</figcaption>
+<img src="figures/cw-sakura-200.png" alt="Figure 6: PPD「桜」の例" />
+<figcaption aria-hidden="true">Figure 6: PPD「桜」の例</figcaption>
+</figure>
+<p>古今集 54 番歌</p>
+<blockquote>
+<p>いしはしるたきなくもかな桜花<br />
+たをりてもこんみぬ人のため</p>
+</blockquote>
+<ul>
+<li>走る・石・滝・手・為・もがな</li>
+<li>一首の和歌に対応する局所構造。</li>
+</ul>
+<hr />
+<h4 id="鴬-warbler">鴬 (warbler)</h4>
+<figure>
+<img src="figures/cw-tools-uguisu01.png"
+alt="Figure 7: PPD「鴬」の例" />
+<figcaption aria-hidden="true">Figure 7: PPD「鴬」の例</figcaption>
 </figure>
 <ul>
-<li>『森の中に形成される踏み跡（tracks in a
-forest）』日本語の『獣道』</li>
-<li>『道具化』 Toolification</li>
+<li>「梅」と同じ局所構造が現れる。</li>
+<li>古今集 36 番歌および 1081 番歌に対応する。</li>
 </ul>
-<p>Nielsen and Christiansen (2026), Evidence for the Representation of
-Non-Hierarchical Structures in Language, Nature Human Behaviour</p>
+<p><strong>異なる対象語から、同じ原歌に対応する局所構造が得られる。</strong></p>
 <hr />
-<h3 id="q51.-道具化されても即時性が消えない理由は何ですか">Q51.
-道具化されても即時性が消えない理由は何ですか？</h3>
-<p>「そんなこと言ったって」は、</p>
-<ul>
-<li>構文として説明できる</li>
-</ul>
-<p>しかし、</p>
-<ul>
-<li>タイミングを外せば壊れる</li>
-<li>先行発話がなければ使えない</li>
-</ul>
-<blockquote>
-<p><strong>即時文法の拘束が、調整後も残存している</strong></p>
-</blockquote>
-<hr />
-<h3 id="q52.-ここまでをまとめるとどうなりますか">Q52.
-ここまでをまとめるとどうなりますか？</h3>
-<blockquote>
-<p><strong>即時文法と調整文法は排他的ではない。
-即時文法は調整によって道具化され、
-調整文法は即時文法の余白によって支えられる。
-両者は、人間の言語を回し続ける
-相互依存的な二つの駆動輪である。</strong></p>
-</blockquote>
-<hr />
-<h3 id="q53.-即時文法と調整文法のまとめをお願いします">Q53.
-即時文法と調整文法のまとめをお願いします。</h3>
-<ul>
-<li>即時文法 → 反応の時間順・注意順・処理順を決める</li>
-<li>調整文法 → 社会的・対人的条件を言語形式として安定化させる</li>
-</ul>
-<p>重要なのは、時に<strong>調整文法は即時文法の「反応を出す前」に介入する</strong>という点です。</p>
-<p>敬語を例にして考えてみましょう。</p>
-<hr />
-<h3 id="q54.-敬語は即時文法と調整文法のどちらに関わるものですか">Q54.
-敬語は即時文法と調整文法のどちらに関わるものですか？</h3>
-<blockquote>
-<p>調整文法の領域</p>
-</blockquote>
-<ul>
-<li>えっ</li>
-<li>それはちょっと</li>
-<li>そんなこと言われても</li>
-</ul>
-<p>といった<strong>即時反応</strong>が、出る前に一瞬ためらわれ別の形に置き換えられる</p>
-<ul>
-<li>即時文法が消えたのではなく、
-<strong>調整文法に先回りされている</strong></li>
-</ul>
-<hr />
-<h3 id="q55.-えっ調整文法に先回りされている">Q55.
-えっ！調整文法に先回りされている？</h3>
-<ol type="1">
-<li>反応速度の変化</li>
-</ol>
-<ul>
-<li>即時反応が遅くなる</li>
-<li>間が増える</li>
-<li>無言が意味を持つ</li>
-</ul>
-<blockquote>
-<p>躊躇という形で、<strong>即時性制約そのものが社会的に再調整されている</strong></p>
-</blockquote>
-<hr />
-<h3 id="q56.-反応速度の変化以外には">Q56. 反応速度の変化…以外には？</h3>
-<ol start="2" type="1">
-<li>排除</li>
-</ol>
-<p>即時文法的には可能な反応でも、失礼になる、越権になる、立場を壊す…
-ものは、<strong>候補から排除</strong>されます。</p>
-<blockquote>
-<p>即時文法の「探索空間」が社会的に狭められる。</p>
-</blockquote>
-<hr />
-<h3 id="q57.-じゃどうすればいいんですか">Q57.
-じゃ、どうすればいいんですか？</h3>
-<p>今すぐ敬語表現を生成したいところですが、それは無理です。なので、</p>
-<ul>
-<li>「恐れ入りますが」</li>
-<li>「差し支えなければ」</li>
-<li>「失礼ですが」</li>
-</ul>
-<p>と時間を繋がなければ、言語は破壊されてしまいます。これらは、…</p>
-<blockquote>
-<p><strong>調整文法が、即時反応用に用意した道具</strong></p>
-</blockquote>
-<ul>
-<li>即時に使える、しかし、中身は高度に調整されている</li>
-</ul>
-<p>という、<strong>ハイブリッド</strong>です。</p>
-<hr />
-<h3
-id="q58.-こんなのあらかじめ用意しておかないと無理じゃないですか">Q58.
-こんなのあらかじめ用意しておかないと、無理じゃないですか？</h3>
-<table>
-<thead>
-<tr>
-<th>観点</th>
-<th>即時文法 → 調整文法</th>
-<th>調整文法 → 即時文法</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>影響の方向</td>
-<td>基礎を与える</td>
-<td>反応を変形させる</td>
-</tr>
-<tr>
-<td>時間軸</td>
-<td>短期・瞬間</td>
-<td>長期・累積</td>
-</tr>
-<tr>
-<td>作用点</td>
-<td>出力順</td>
-<td>出力前の選択</td>
-</tr>
-<tr>
-<td>例</td>
-<td>語順・処理順</td>
-<td>敬語・丁寧さ・沈黙</td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h3
-id="q59.-調整文法が即時文法の反応を変形させるってどういうことですか">Q59.
-調整文法が即時文法の反応を変形させる…って、どういうことですか？</h3>
-<p>調整という文法教育ではなく、<strong>即時反応への再配線</strong>に近い。</p>
-<blockquote>
-<p><strong>即時文法は調整文法の土台であり、
-調整文法は即時文法の反応空間を社会的に作り替える。
-両者は、どちらが基礎でどちらが上位であるかではない。</strong></p>
-</blockquote>
-<hr />
-<h3 id="q60.-じゃ敬語に限られた話ではないですよね">Q60.
-じゃ、敬語に限られた話ではないですよね？</h3>
-<p>はい、敬語はわかりやすい例ですが、<strong>あらゆる言語使用の場面で、即時文法と調整文法の相互作用が起きている</strong>。</p>
-<hr />
-<h3
-id="q61.-じゃ即時文法と調整文法は常に行き来しているということですか">Q61.
-じゃ、即時文法と調整文法は、常に行き来しているということですか？</h3>
-<p>はい、<strong>両者は常に行き来している</strong>と考えるのが自然です。</p>
-<p>不連続ではなく、連続的な変化として、<strong>どちら寄りか</strong>という過程があると考えるのが自然です。すなわち、</p>
-<ul>
-<li><strong>二項対立ではなく、連続体としての運動</strong></li>
-</ul>
-<hr />
-<h3 id="q62.-即時文法と調整文法の連続体ってどういうことですか">Q62.
-即時文法と調整文法の連続体って、どういうことですか？</h3>
-<ul>
-<li>即時文法と調整文法は、対立する二つの箱ではない</li>
-<li>双方向に流動する一つの連続体である</li>
-<li>言語使用とは、その連続体上を行き来する過程そのもので切替点はない</li>
-</ul>
-<blockquote>
-<p><strong>どこから即時文法で、どこから調整文法かを決める境界は存在しない</strong></p>
-</blockquote>
-<hr />
-<h3 id="q63.-じゃ見た目はよくわからんですね">Q63.
-じゃ、見た目はよくわからんですね？</h3>
+<h4 id="時鳥-cuckoo">時鳥 (cuckoo)</h4>
 <figure>
-<img src="./images/main-fig03-ja.svg" alt="Continuum" />
-<figcaption aria-hidden="true">Continuum</figcaption>
+<img src="figures/cw-tools-hototogisu01.png"
+alt="Figure 8: PPD「時鳥」の例" />
+<figcaption aria-hidden="true">Figure 8: PPD「時鳥」の例</figcaption>
 </figure>
-<!--
-```dot
-digraph Continuum {
-  rankdir=LR;
-  node [shape=box, style=rounded];
-
-  IG[label="即時文法\n(反応・時間順)"];
-  MID1[label="即時寄り"];
-  MID2[label="中間"];
-  MID3[label="調整寄り"];
-  AG[label="調整文法\n(社会化・形式化)"];
-
-  IG -> MID1 -> MID2 -> MID3 -> AG;
-  AG -> MID3 -> MID2 -> MID1 -> IG;
-}
-```
--->
+<p>古今集 1013 番歌</p>
+<blockquote>
+<p>いくはくのたをつくれはか郭公<br />
+してのたをさを朝な朝なよふ</p>
+</blockquote>
 <ul>
-<li>矢印が<strong>双方向</strong></li>
-<li>中間層が<strong>主戦場</strong>かも？</li>
+<li>「垂幣の田長」のエピソードに対応する island 状の局所構造。</li>
+<li>「音羽山」から左方へ延びる局所構造は長歌に対応する。</li>
 </ul>
 <hr />
-<h3 id="q64.-その連続体の枠組みに立つとどんな問いが立てられますか">Q64.
-その連続体の枠組みに立つと、どんな問いが立てられますか？</h3>
-<p>❌ これは即時文法か、調整文法か<br />
-⭕ <strong>これはどの程度、即時文法寄りか</strong><br />
-⭕ <strong>どの程度、調整文法が介入しているか</strong></p>
-<table>
-<thead>
-<tr>
-<th>表現</th>
-<th>位置づけ</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>ねえ、これ？</td>
-<td>ほぼ即時</td>
-</tr>
-<tr>
-<td>たべる、これ？</td>
-<td>即時寄り</td>
-</tr>
-<tr>
-<td>これ、たべます？</td>
-<td>中間</td>
-</tr>
-<tr>
-<td>これをたべますか？</td>
-<td>調整寄り</td>
-</tr>
-<tr>
-<td>これをお召し上がりくださいませ</td>
-<td>強く調整</td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h3 id="q65.-なんかすごいことになってきましたね">Q65.
-なんか、すごいことになってきましたね？</h3>
+<h3 id="観察の方向">5.3 観察の方向</h3>
 <ul>
-<li>なぜ文法化は「一気に起きない」のか</li>
-<li>なぜ会話には中途半端な形が多いのか</li>
-<li>なぜ学習者は「文は作れるのに会話がぎこちない」のか</li>
-<li>なぜ敬語は「わかっているのに出ない」のか</li>
+<li>原歌をあらかじめ検索したのではない。</li>
+<li>PPD の高い <span class="math inline">\(z\)</span>
+領域を観察した。</li>
+<li>局所構造を構成する語から原歌へ遡った。</li>
 </ul>
-<p>すべて、<strong>連続体のどこで止まっているか</strong>の問題として扱える。</p>
-<hr />
-<h3 id="q66.-ここまでの議論を一文でまとめるとどうなりますか">Q66.
-ここまでの議論を一文でまとめるとどうなりますか？</h3>
-<p>即時文法と調整文法は、</p>
+<p>高い <span class="math inline">\(z\)</span>
+領域に現れる局所構造：</p>
 <ul>
-<li>対立する二つの箱ではなく、双方向に流動する一つの連続体である。</li>
-<li>言語使用とは、その連続体上を行き来する過程そのものである。</li>
+<li>一首の和歌</li>
+<li>複数の和歌に共有されるトピック</li>
+<li>長歌を構成する語の組み合せ</li>
 </ul>
-<p>ごめん、2文になっちゃった。
-このモデルは単なる用語整理ではなく、言語使用の時間構造そのものの記述。</p>
 <hr />
-<h3 id="q67.-じゃとにかくその連続体の名前をつけましょうか">Q67.
-じゃ、とにかくその連続体の名前をつけましょうか？</h3>
-<p>即時文法と調整文法の連続体を過程として捉えるために、</p>
-<h1 id="プロセス文法モデル">プロセス文法モデル</h1>
-<p>という名称を提案</p>
+<h2 id="おわりに">6. おわりに</h2>
+<h3 id="本稿で確認されたこと">本稿で確認されたこと</h3>
+<ul>
+<li>異なる対象語において、類似した PPD
+の分布形が反復して観察される。</li>
+<li>Pairing、long tail、Zipf 型の偏りだけでは、 PPD
+の特徴的な分布形を説明できない。</li>
+<li>高い <span class="math inline">\(z\)</span> 領域では、edge
+は急速に減少するが、 node は比較的多く残存する。</li>
+<li>M16 では、高い <span class="math inline">\(z\)</span>
+領域ほど内容語比率が高くなる傾向がある。</li>
+<li>ネットワーク上の局所構造から原歌へ遡ることができる。</li>
+</ul>
 <hr />
-<h3 id="q68.-なぜプロセス文法なんですか">Q68.
-なぜ「プロセス文法」なんですか？</h3>
+<h3 id="今後の課題">今後の課題</h3>
+<ol type="1">
+<li>PPD の分布形を生じさせる数理的機構の解明
 <ul>
-<li>即時文法と調整文法は
-<ul>
-<li>固定的な二分類ではない</li>
-<li>排他的でもない</li>
+<li>cw を構成する重みの制御</li>
+<li><span class="math inline">\(\alpha\)</span> と <span
+class="math inline">\(\beta\)</span> の変化による PPD の観察</li>
 </ul></li>
-<li>両者は
+<li>PPD の左裾野の観察
 <ul>
-<li>双方向に影響し</li>
-<li>連続的に変化し</li>
-<li>使用の中で行き来される</li>
+<li>低い <span class="math inline">\(z\)</span> 領域を構成する pair</li>
+<li>その語彙的構成</li>
 </ul></li>
-</ul>
-<blockquote>
-<p><strong>文法という「構造」ではなく、文法が立ち現れ、変形し、選択される
-「過程（process）」</strong></p>
-</blockquote>
+</ol>
+<p><strong>PPD の分布形そのものと、その各領域を構成する pair
+および語彙的構成とを分けて捉える必要がある。</strong></p>
 <hr />
-<h3 id="q68.-じゃなんでモデルってつけるんですか">Q68.
-じゃ、なんで「モデル」ってつけるんですか？</h3>
+<h2 id="demonstration-cw-tools">Demonstration: cw-tools</h2>
 <ul>
-<li>すべてを還元しない</li>
-<li>他理論を否定しない</li>
-<li>視点と枠組みを提供する</li>
+<li><a href="https://github.com/yamagen/cw-tools">cw-tools on
+GitHub</a></li>
 </ul>
-<blockquote>
-<p><strong>Process Grammar Model</strong> は
-「これだけが正しい」という宣言ではなく、
-「こう見ると、これが見える」という提案</p>
-</blockquote>
-<hr />
-<h3
-id="q69.-その名称のもとでは無理なく即時と調整が位置づけられますか">Q69.
-その名称のもとでは、無理なく即時と調整が位置づけられますか？</h3>
-<p>この名称のもとでは、</p>
-<blockquote>
-<p>即時文法 → プロセスの初期・即応相 調整文法 →
-プロセスの調整・安定相</p>
-</blockquote>
-<ul>
-<li>文でない発話</li>
-<li>途中で止まる言語</li>
-<li>敬語による抑制</li>
-<li>定型表現の即時使用</li>
-</ul>
-<p>といった現象が、「例外」ではなく<strong>プロセス上の自然な位置</strong>を持つ。</p>
-<hr />
-<h3 id="q70.-既存の概念と衝突して嫌われたりしませんか">Q70.
-既存の概念と衝突して、嫌われたりしませんか？</h3>
-<p>「プロセス文法モデル」は、</p>
-<ul>
-<li>構造主義</li>
-<li>生成文法</li>
-<li>認知言語学</li>
-<li>使用基盤モデル</li>
-<li>会話分析</li>
-</ul>
-<p>いずれとも<strong>部分的に接点</strong>はある。</p>
-<hr />
-<h3 id="q71.-その名前からどんな理論が連想されますか">Q71.
-その名前からどんな理論が連想されますか？</h3>
-<p><strong>Process Grammar Model</strong>
-という名前から、自然に次が連想されます。</p>
-<ul>
-<li>言語は完成品ではない</li>
-<li>文法は適用されるものではない</li>
-<li>使用の中で、逐次選ばれ、調整される</li>
-<li>時間・注意・社会性が組み込まれている</li>
-</ul>
-<p>いままでの「文法像」を否定せずに、<strong>その前後を可視化する</strong>立場</p>
-<hr />
-<h3
-id="q72.-その名前はこれまでの議論の内容と一致していると思いますか">Q72.
-その名前は、これまでの議論の内容と一致していると思いますか？</h3>
-<blockquote>
-<p><strong>即時文法と調整文法を、 固定的な二層ではなく、
-相互に行き来する過程として捉えるなら、
-「プロセス文法モデル」という名称は、
-内容と完全に一致している。</strong></p>
-</blockquote>
-<hr />
-<h3 id="q73.-じゃプロセス文法モデルでいきましょうか">Q73.
-じゃ、プロセス文法モデルでいきましょうか？</h3>
-<p>プロセス文法モデルという名称で今後とも議論を進めていきます。
-ここまでが最終講義での議論内容になります。
-その後の議論は、また別の機会にお願いしたいと思います。</p>
-<hr />
-<h3 id="q74.-即時文法関連の記事や資料はどこで見られますか">Q74.
-即時文法関連の記事や資料はどこで見られますか？</h3>
-<ul>
-<li><a href="https://github.com/yamagen/pgm-workbook">PGM:
-Workbook</a></li>
-<li><a href="https://github.com/yamagen/pgm-textbook">PGM:
-Textbook</a></li>
-<li><a href="https://github.com/yamagen/aeadj">AEADJ: An Expressions A
-Day</a></li>
-<li><a href="https://aead-search.onrender.com/">AEAD on Render</a></li>
-</ul>
+<p>Bor Hodošček (The University of Osaka)</p>
 <hr />
 <p>おしまい</p>
 </body>
